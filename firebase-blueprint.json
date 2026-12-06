@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Customer Review",
+      "description": "Public customer review and optional compressed photo for Gavthi Pedha products.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Customer display name",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "city": {
+          "type": "string",
+          "description": "Customer city or locality",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "product": {
+          "type": "string",
+          "description": "Purchased Gavthi Pedha product name",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5"
+        },
+        "comment": {
+          "type": "string",
+          "description": "Customer review text",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "photoData": {
+          "type": "string",
+          "description": "Optional compressed JPEG data URL thumbnail of the product",
+          "maxLength": 120000
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether the review is visible publicly"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when review was submitted"
+        }
+      },
+      "required": ["name", "city", "product", "rating", "comment", "photoData", "isPublic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Publicly readable customer reviews and optional compressed thumbnails for Gavthi Pedha."
+    }
+  }
+}

@@ -1,0 +1,1076 @@
+export type Language = 'mr' | 'en';
+
+export type ProductCategory = 'sweet' | 'khawa' | 'paneer' | 'ghee';
+
+export interface ProductImageItem {
+  src: string;
+  alt: string;
+}
+
+export interface ProductTranslation {
+  id: string;
+  category: ProductCategory;
+  name: string;
+  pricePerKg: number;
+  rateLabel: string;
+  unitSuffix: string;
+  ctaLabel: string;
+  images: ProductImageItem[];
+}
+
+export interface HeroSlide {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface FeatureTranslation {
+  id: 'milk' | 'khawa' | 'purity' | 'delivery';
+  title: string;
+  description: string;
+}
+
+export interface ReelItemTranslation {
+  id: string;
+  videoSrc: string;
+  posterSrc: string;
+  ariaLabel: string;
+  caption?: string;
+}
+
+export interface TranslationSchema {
+  lang: Language;
+  brand: {
+    name: string;
+    ownerName: string;
+    ownerLabel: string;
+    locationShort: string;
+    logoAlt: string;
+    whatsappNumber: string;
+    phoneDisplay: string;
+    phoneHref: string;
+  };
+  seo: {
+    title: string;
+    description: string;
+    ogLocale: string;
+    areaServed: string[];
+    addressLocality: string;
+    addressRegion: string;
+    streetAddress: string;
+    postalCode: string;
+    openingHours: string;
+  };
+  nav: {
+    products: string;
+    whyUs: string;
+    bulkOrders: string;
+    reviews: string;
+    contact: string;
+    orderWhatsapp: string;
+    openMenu: string;
+    closeMenu: string;
+    primaryNavLabel: string;
+  };
+  hero: {
+    headline: string;
+    subheading: string;
+    primaryCta: string;
+    secondaryCta: string;
+    whatsappPrefill: string;
+    villageBgAlt: string;
+    prevSlideLabel: string;
+    nextSlideLabel: string;
+    slideDotLabel: (index: number) => string;
+    slides: HeroSlide[];
+    trustPoints: [string, string, string];
+  };
+  products: {
+    heading: string;
+    subtitle: string;
+    pureBadge: string;
+    prevPhotoLabel: string;
+    nextPhotoLabel: string;
+    items: ProductTranslation[];
+  };
+  orderModal: {
+    title: string;
+    closeLabel: string;
+    productLabel: string;
+    rateLabel: string;
+    weightLabel: string;
+    customKgLabel: string;
+    customKgPlaceholder: string;
+    kgUnit: string;
+    presets: { kg: number; label: string }[];
+    sweetnessLabel: string;
+    sweetnessOptions: { value: string; label: string }[];
+    packingLabel: string;
+    packingOptions: { value: string; label: string }[];
+    estimatedTotalLabel: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    mobileLabel: string;
+    mobilePlaceholder: string;
+    addressLabel: string;
+    addressPlaceholder: string;
+    submitButton: string;
+    validation: {
+      kgInvalid: string;
+      nameRequired: string;
+      mobileInvalid: string;
+      addressRequired: string;
+    };
+    readyTitle: string;
+    readyHint: string;
+    openWhatsappButton: string;
+    whatsappOrderTemplate: (data: {
+      productName: string;
+      rateLabel: string;
+      weightKg: number;
+      estimatedTotal: number;
+      sweetness?: string;
+      packing: string;
+      customerName: string;
+      mobile: string;
+      address: string;
+    }) => string;
+  };
+  whyUs: {
+    heading: string;
+    subtitle: string;
+    story: string;
+    villageHorizonAlt: string;
+    stats: [
+      { value: string; label: string },
+      { value: string; label: string },
+      { value: string; label: string },
+    ];
+    features: FeatureTranslation[];
+    craftReelsHeading: string;
+    craftReels: ReelItemTranslation[];
+  };
+  bulkOrders: {
+    heading: string;
+    subtitle: string;
+    benefits: [string, string, string];
+    callPrompt: string;
+    form: {
+      nameLabel: string;
+      namePlaceholder: string;
+      mobileLabel: string;
+      mobilePlaceholder: string;
+      productLabel: string;
+      quantityLabel: string;
+      quantities: { value: string; label: string }[];
+      deliveryLabel: string;
+      deliveryPlaceholder: string;
+      notesLabel: string;
+      notesPlaceholder: string;
+      submitButton: string;
+      validation: {
+        nameRequired: string;
+        mobileInvalid: string;
+        deliveryRequired: string;
+      };
+      confirmationTitle: string;
+      confirmationHint: string;
+      openWhatsappButton: string;
+      whatsappTemplate: (data: {
+        name: string;
+        mobile: string;
+        product: string;
+        quantity: string;
+        delivery: string;
+        notes: string;
+      }) => string;
+    };
+  };
+  reviews: {
+    heading: string;
+    subtitle: string;
+    labels: {
+      playLabel: string;
+      pauseLabel: string;
+      muteLabel: string;
+      unmuteLabel: string;
+      expandLabel: string;
+      closeLabel: string;
+      prevLabel: string;
+      nextLabel: string;
+      reelAriaPrefix: string;
+    };
+    items: ReelItemTranslation[];
+  };
+  contact: {
+    heading: string;
+    subtitle: string;
+    ownerLabel: string;
+    addressLabel: string;
+    addressValue: string;
+    hoursLabel: string;
+    hoursValue: string;
+    phoneLabel: string;
+    whatsappLabel: string;
+    whatsappValue: string;
+    whatsappButton: string;
+    callButton: string;
+    whatsappPrefill: string;
+    storeImageAlt: string;
+  };
+  footer: {
+    tagline: string;
+    copyright: string;
+    cities: string;
+    whatsappLabel: string;
+  };
+  mobileBar: {
+    orderWhatsapp: string;
+    call: string;
+  };
+}
+
+export const translations: Record<Language, TranslationSchema> = {
+  mr: {
+    lang: 'mr',
+    brand: {
+      name: 'गावठी पेढा',
+      ownerName: 'साईनाथ चोथे',
+      ownerLabel: 'संचालक',
+      locationShort: 'नेवरगाव · संपूर्ण महाराष्ट्र',
+      logoAlt: 'गावठी पेढा — नेवरगाव, छत्रपती संभाजीनगर',
+      whatsappNumber: '919766086180',
+      phoneDisplay: '+91 97660 86180',
+      phoneHref: 'tel:+919766086180',
+    },
+    seo: {
+      title: 'गावठी पेढा — साईनाथ चोथे | नेवरगाव ते संपूर्ण महाराष्ट्र',
+      description:
+        'नेवरगाव (जि. छत्रपती संभाजीनगर) येथील साईनाथ चोथे यांचा शुद्ध देशी गाईच्या दुधापासून बनवलेला गावठी पेढा, ताजे पनीर, दाणेदार खवा आणि गावरान तूप संपूर्ण महाराष्ट्रात WhatsApp वर ऑर्डर करा.',
+      ogLocale: 'mr_IN',
+      areaServed: ['महाराष्ट्र', 'छत्रपती संभाजीनगर', 'पुणे', 'मुंबई', 'नाशिक'],
+      addressLocality: 'नेवरगाव, छत्रपती संभाजीनगर',
+      addressRegion: 'महाराष्ट्र',
+      streetAddress: 'मुख्य रस्ता, नेवरगाव',
+      postalCode: '431110',
+      openingHours: 'Mo-Su 07:00-21:30',
+    },
+    nav: {
+      products: 'उत्पादने',
+      whyUs: 'आमचे वैशिष्ट्य',
+      bulkOrders: 'मोठ्या ऑर्डर्स',
+      reviews: 'Review',
+      contact: 'संपर्क',
+      orderWhatsapp: 'आता ऑर्डर करा',
+      openMenu: 'मेन्यू उघडा',
+      closeMenu: 'मेन्यू बंद करा',
+      primaryNavLabel: 'मुख्य नेव्हिगेशन',
+    },
+    hero: {
+      headline: 'अस्सल गावठी पेढा',
+      subheading: 'देशी गाईच्या दुधापासून दररोज ताजा — संपूर्ण महाराष्ट्रात पोहोच.',
+      primaryCta: 'आता ऑर्डर करा',
+      secondaryCta: 'उत्पादने पहा',
+      whatsappPrefill:
+        'नमस्कार साईनाथ जी, मला गावठी पेढा मधून आजच्या ताज्या बॅचची ऑर्डर द्यायची आहे.',
+      villageBgAlt: 'महाराष्ट्रातील हिरवेगार गाव, देशी गाय आणि पारंपरिक घरांचे चित्र',
+      prevSlideLabel: 'मागील फोटो पहा',
+      nextSlideLabel: 'पुढील फोटो पहा',
+      slideDotLabel: (index) => `फोटो ${index} पहा`,
+      slides: [
+        {
+          src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+          alt: 'गावठी पेढेवाला बॉक्ससह अस्सल साचाचा गावठी पेढा, ताजे पनीर, दाणेदार खवा आणि गावरान तूप बरणी',
+          caption: 'पेढा, पनीर, खवा व गावरान तूप',
+        },
+        {
+          src: '/src/assets/images/real_hero_pedha_box_1796210043490.jpg',
+          alt: 'गोदावरी उद्योग समूह संचलित गावठी पेढेवाला बॉक्स व ट्रेमधील ताजे साचाचे गावठी पेढे',
+          caption: 'ताजा गावठी पेढा बॉक्स',
+        },
+        {
+          src: '/src/assets/images/brand_hero_ghee_dairy_boxes_1796209703556.jpg',
+          alt: 'गावठी पेढेवाला ब्रँड पॅकिंगमधील शुद्ध गावरान तूप, ताजे पनीर आणि दाणेदार खवा',
+          caption: 'शुद्ध गावरान तूप, पनीर व खवा',
+        },
+      ],
+      trustPoints: [
+        '१००% शुद्ध देशी दूध',
+        'शून्य भेसळ',
+        'संपूर्ण महाराष्ट्रात पोहोच',
+      ],
+    },
+    products: {
+      heading: 'ताजी उत्पादने व दर',
+      subtitle: 'दररोज सकाळी ताज्या बॅचमध्ये तयार केलेले शुद्ध पदार्थ.',
+      pureBadge: 'ताजे व शुद्ध',
+      prevPhotoLabel: 'मागील फोटो',
+      nextPhotoLabel: 'पुढील फोटो',
+      items: [
+        {
+          id: 'gavthi-pedha',
+          category: 'sweet',
+          name: 'गावठी पेढा',
+          pricePerKg: 480,
+          rateLabel: '₹४८० / किलो',
+          unitSuffix: 'किलो',
+          ctaLabel: 'आता ऑर्डर करा',
+          images: [
+            {
+              src: '/src/assets/images/real_pedha_plate_sunlit_1796210042801.jpg',
+              alt: 'मातीच्या ताटात मांडलेले अस्सल साचाचे पारंपरिक गावठी पेढे',
+            },
+            {
+              src: '/src/assets/images/real_hero_pedha_box_1796210043490.jpg',
+              alt: 'गावठी पेढेवाला नेवरगावकर बॉक्स आणि ट्रेमधील ताजे साचाचे पेढे',
+            },
+            {
+              src: '/src/assets/images/real_pedha_batch_tray_1796210044212.jpg',
+              alt: 'ताज्या खव्यापासून साच्याने बनवलेले गावठी पेढे व पॅकिंग बॉक्स',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'गावठी पेढेवाला नेवरगावकर बॉक्ससह ताजे गावठी पेढे व दुग्धजन्य पदार्थ',
+            },
+          ],
+        },
+        {
+          id: 'fresh-paneer',
+          category: 'paneer',
+          name: 'ताजे पनीर',
+          pricePerKg: 420,
+          rateLabel: '₹४२० / किलो',
+          unitSuffix: 'किलो',
+          ctaLabel: 'आता ऑर्डर करा',
+          images: [
+            {
+              src: '/src/assets/images/studio_paneer_sunlit_1796209280703.jpg',
+              alt: 'केळीच्या पानावर ठेवलेले ताजे पांढरेशुभ्र मऊ गावठी पनीर व पितळी वाटीत दूध',
+            },
+            {
+              src: '/images/product-paneer.webp',
+              alt: 'केळीच्या पानावर ठेवलेले ताजे मऊ गावठी पनीर',
+            },
+            {
+              src: '/src/assets/images/paneer_fresh_curds_1796207837737.jpg',
+              alt: 'लाकडी फळीवर कापलेले ताजे मऊ पनीर व देशी दूध',
+            },
+            {
+              src: '/src/assets/images/paneer_milk_pails_1796207838755.jpg',
+              alt: 'पितळी भांड्यासह केळीच्या पानावरील शुद्ध पनीर',
+            },
+          ],
+        },
+        {
+          id: 'danedar-khawa',
+          category: 'khawa',
+          name: 'दाणेदार खवा',
+          pricePerKg: 440,
+          rateLabel: '₹४४० / किलो',
+          unitSuffix: 'किलो',
+          ctaLabel: 'आता ऑर्डर करा',
+          images: [
+            {
+              src: '/src/assets/images/studio_khawa_kulhad_1796209263454.jpg',
+              alt: 'मातीच्या भांड्यात ताजा मऊ दाणेदार खवा आणि वेलची दाणे',
+            },
+            {
+              src: '/images/product-khawa.webp',
+              alt: 'मातीच्या भांड्यातील शुद्ध दाणेदार खवा',
+            },
+            {
+              src: '/src/assets/images/khawa_kadhai_simmer_1796207839365.jpg',
+              alt: 'लोखंडी कढईत मंद आचेवर आटवलेला ताजा दाणेदार खवा',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'ताज्या दुग्धजन्य पदार्थांसह शुद्ध दाणेदार खवा',
+            },
+          ],
+        },
+        {
+          id: 'pure-cow-ghee',
+          category: 'ghee',
+          name: 'शुद्ध गावरान तूप',
+          pricePerKg: 1400,
+          rateLabel: '₹१,४०० / किलो',
+          unitSuffix: 'किलो',
+          ctaLabel: 'आता ऑर्डर करा',
+          images: [
+            {
+              src: '/src/assets/images/studio_ghee_apothecary_1796209263260.jpg',
+              alt: 'काचेच्या बरणीतील शुद्ध सोनेरी दाणेदार गावरान तूप आणि पितळी चमचा',
+            },
+            {
+              src: '/src/assets/images/brand_hero_ghee_dairy_boxes_1796209703556.jpg',
+              alt: 'गावरान तूप ब्रँडेड काचेची बरणी व गावठी पेढेवाला शुद्ध पॅकिंग',
+            },
+            {
+              src: '/src/assets/images/ghee_pouring_spoon_1796207838671.jpg',
+              alt: 'पितळी वाटीत ओतलेले सुगंधी दाणेदार गावरान तूप',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'शुद्ध गावरान तूप बरणी आणि गावठी पेढेवाला नेवरगावकर उत्पादने',
+            },
+          ],
+        },
+      ],
+    },
+    orderModal: {
+      title: 'ऑर्डर तपशील भरा',
+      closeLabel: 'ऑर्डर फॉर्म बंद करा',
+      productLabel: 'निवडलेला पदार्थ',
+      rateLabel: 'दर',
+      weightLabel: 'किती किलो हवे? (वजन निवडा)',
+      customKgLabel: 'किंवा स्वतः किलो लिहा',
+      customKgPlaceholder: 'उदा. 1.5',
+      kgUnit: 'किलो',
+      presets: [
+        { kg: 0.25, label: '२५० ग्रॅम' },
+        { kg: 0.5, label: '५०० ग्रॅम' },
+        { kg: 1, label: '१ किलो' },
+        { kg: 2, label: '२ किलो' },
+        { kg: 5, label: '५ किलो' },
+      ],
+      sweetnessLabel: 'साखरेचे प्रमाण',
+      sweetnessOptions: [
+        { value: 'नियमित पारंपरिक गोड', label: 'नियमित गोड' },
+        { value: 'कमी साखर (Low Sugar)', label: 'कमी साखर (Low Sugar)' },
+      ],
+      packingLabel: 'पॅकिंग प्रकार',
+      packingOptions: [
+        { value: 'नियमित ताजे पॅकिंग', label: 'नियमित पॅकिंग' },
+        { value: 'खास भेट बॉक्स पॅकिंग', label: 'भेट बॉक्स पॅकिंग' },
+      ],
+      estimatedTotalLabel: 'अंदाजे एकूण रक्कम',
+      nameLabel: 'तुमचे पूर्ण नाव',
+      namePlaceholder: 'उदा. अमोल पाटील',
+      mobileLabel: 'मोबाईल नंबर',
+      mobilePlaceholder: '१० अंकी मोबाईल नंबर',
+      addressLabel: 'शहर / गाव व पत्ता',
+      addressPlaceholder: 'उदा. पुणे / नाशिक / छ. संभाजीनगर',
+      submitButton: 'WhatsApp वर ऑर्डर पाठवा',
+      validation: {
+        kgInvalid: 'कृपया किमान ०.२५ किलो वजन निवडा किंवा लिहा.',
+        nameRequired: 'कृपया किमान २ अक्षरांचे नाव लिहा.',
+        mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
+        addressRequired: 'कृपया तुमचे शहर, गाव किंवा पत्ता लिहा.',
+      },
+      readyTitle: 'ऑर्डर संदेश तयार आहे',
+      readyHint: 'WhatsApp न उघडल्यास खालील बटनावर टॅप करा.',
+      openWhatsappButton: 'WhatsApp मध्ये उघडा',
+      whatsappOrderTemplate: ({
+        productName,
+        rateLabel,
+        weightKg,
+        estimatedTotal,
+        sweetness,
+        packing,
+        customerName,
+        mobile,
+        address,
+      }) =>
+        `नमस्कार साईनाथ चोथे जी (गावठी पेढा), मला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n• पदार्थ: ${productName} (${rateLabel})\n• वजन: ${weightKg} किलो\n• अंदाजे रक्कम: ₹${estimatedTotal}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n• पत्ता: ${address}\nकृपया ऑर्डरची खात्री कळवा.`,
+    },
+    whyUs: {
+      heading: 'गावठी पेढा का निवडावा',
+      subtitle: 'नेवरगाव येथून संपूर्ण महाराष्ट्रात शुद्ध दुग्धजन्य उत्पादनांची सेवा.',
+      story:
+        'नेवरगाव येथील साईनाथ चोथे आणि स्थानिक गोपालक दररोज सकाळी ताजे देशी गाईचे दूध संकलित करून पारंपरिक पद्धतीने पेढा, खवा, पनीर आणि तूप तयार करतात. कोणतीही भेसळ न करता सुरक्षित पॅकिंगसह गावची खरी चव संपूर्ण महाराष्ट्रात पोहोचवली जाते.',
+      villageHorizonAlt: 'गावाकडचे घर, झाडे, विहीर आणि चरणाऱ्या देशी गाईंचे २डी चित्र',
+      stats: [
+        { value: '१००%', label: 'शुद्ध गाईचे दूध' },
+        { value: '२५+', label: 'स्थानिक गोपालक' },
+        { value: 'संपूर्ण', label: 'महाराष्ट्रात पोहोच' },
+      ],
+      features: [
+        {
+          id: 'milk',
+          title: 'ताजे देशी दूध',
+          description: 'पावडर किंवा पाण्याशिवाय थेट फार्मवरून आणलेले ताजे दूध.',
+        },
+        {
+          id: 'khawa',
+          title: 'लोखंडी कढईत निर्मिती',
+          description: 'मंद आचेवर सावकाश आटवून तयार केलेली अस्सल गावची चव.',
+        },
+        {
+          id: 'purity',
+          title: 'शून्य भेसळ',
+          description: 'कृत्रिम रंग व रसायनांशिवाय फक्त शुद्ध केशर आणि वेलची.',
+        },
+        {
+          id: 'delivery',
+          title: 'संपूर्ण महाराष्ट्रात पोहोच',
+          description: 'सुरक्षित पॅकिंगसह महाराष्ट्रातील सर्व प्रमुख शहरांत ताजी डिलिव्हरी.',
+        },
+      ],
+      craftReelsHeading: 'गावठी पेढा व दुग्धपदार्थ',
+      craftReels: [
+        {
+          id: 'pedha-authentic-taste',
+          videoSrc: '/videos/gavthi-pedha-authentic-taste.mp4',
+          posterSrc: '/videos/gavathi-pedha-authetic.png',
+          ariaLabel: 'गावठी पेढ्याची अस्सल चव',
+          caption: 'अस्सल गावठी पेढा',
+        },
+        {
+          id: 'pedha-brand-reel',
+          videoSrc: '/videos/gavthi-pedha-brand-reel.mp4',
+          posterSrc: '/videos/gavathi-pedha-brand.png',
+          ariaLabel: 'गावठी पेढेवाला ब्रँड व्हिडिओ',
+          caption: 'गावठी पेढेवाला',
+        },
+        {
+          id: 'pedha-order-promo',
+          videoSrc: '/videos/pedha-order-promo.mp4',
+          posterSrc: '/videos/pedha-order-promo.png',
+          ariaLabel: 'गावठी पेढ्याची ऑर्डर देण्याचे आवाहन',
+          caption: 'ऑर्डर करा',
+        },
+        {
+          id: 'pedha-business-journey',
+          videoSrc: '/videos/pedha-business-journey.mp4',
+          posterSrc: '/videos/gavathi-pedha-jopurney.png',
+          ariaLabel: 'गावठी पेढ्याच्या प्रवासाला मिळालेल्या ग्राहकांच्या प्रेमाबद्दल',
+          caption: 'गावठी पेढा कसा बनतो?',
+        },
+      ],
+    },
+    bulkOrders: {
+      heading: 'समारंभ व मोठ्या ऑर्डर्स',
+      subtitle: 'लग्नकार्य व सणांसाठी संपूर्ण महाराष्ट्रात ताज्या ऑर्डर्स.',
+      benefits: [
+        'लग्न, बारसे व कार्यक्रमांसाठी आकर्षक कस्टम नेवरगावकर बॉक्स',
+        'दिवाळी, गुढीपाडवा आणि सणांसाठी खास गिफ्ट पॅकिंग',
+        'आवडीनुसार कमी साखरेचा (लो-शुगर) पेढा बनवण्याची सोय',
+      ],
+      callPrompt: 'तात्काळ चौकशीसाठी साईनाथ चोथे यांना WhatsApp किंवा कॉल करा:',
+      form: {
+        nameLabel: 'पूर्ण नाव',
+        namePlaceholder: 'उदा. अमोल पाटील',
+        mobileLabel: 'मोबाईल नंबर',
+        mobilePlaceholder: '१० अंकी मोबाईल नंबर',
+        productLabel: 'पदार्थ निवडा',
+        quantityLabel: 'प्रमाण',
+        quantities: [
+          { value: '५०० ग्रॅम', label: '५०० ग्रॅम' },
+          { value: '१ किलो', label: '१ किलो' },
+          { value: '२ किलो', label: '२ किलो' },
+          { value: '५ किलो', label: '५ किलो' },
+          { value: '१० किलो', label: '१० किलो' },
+          { value: '२० किलो', label: '२० किलो' },
+        ],
+        deliveryLabel: 'पोहोचवण्याचे शहर व तारीख',
+        deliveryPlaceholder: 'उदा. पुणे / नाशिक / मुंबई — १५ डिसेंबर',
+        notesLabel: 'विशेष सूचना (ऐच्छिक)',
+        notesPlaceholder: 'उदा. कमी साखर हवी आहे किंवा गिफ्ट पॅकिंग करावे',
+        submitButton: 'WhatsApp वर पाठवा',
+        validation: {
+          nameRequired: 'कृपया किमान २ अक्षरांचे पूर्ण नाव लिहा.',
+          mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
+          deliveryRequired: 'कृपया डिलिव्हरीचे शहर आणि तारीख लिहा.',
+        },
+        confirmationTitle: 'तुमची ऑर्डर माहिती तयार आहे',
+        confirmationHint:
+          'WhatsApp न उघडल्यास खालील बटनावर क्लिक करून संदेश पाठवा.',
+        openWhatsappButton: 'WhatsApp मध्ये उघडा',
+        whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
+          `नमस्कार साईनाथ चोथे जी, मला मोठ्या/समारंभ ऑर्डरबद्दल चौकशी करायची आहे:\n• नाव: ${name}\n• मोबाईल: ${mobile}\n• पदार्थ: ${product}\n• प्रमाण: ${quantity}\n• शहर व तारीख: ${delivery}${notes ? `\n• विशेष सूचना: ${notes}` : ''}\nकृपया ऑर्डरबद्दल कळवा.`,
+      },
+    },
+    reviews: {
+      heading: 'ग्राहकांचे अभिप्राय',
+      subtitle: 'आमच्या ग्राहकांचे अनुभव आणि प्रेम.',
+      labels: {
+        playLabel: 'व्हिडिओ सुरू करा',
+        pauseLabel: 'व्हिडिओ थांबवा',
+        muteLabel: 'आवाज बंद करा',
+        unmuteLabel: 'आवाज सुरू करा',
+        expandLabel: 'मोठा व्हिडिओ पहा',
+        closeLabel: 'बंद करा',
+        prevLabel: 'मागील रील',
+        nextLabel: 'पुढील रील',
+        reelAriaPrefix: 'रील',
+      },
+      items: [
+        {
+          id: 'pure-dairy-products',
+          videoSrc: '/videos/pure-dairy-products.mp4',
+          posterSrc: '/videos/pure-dairy-product.png',
+          ariaLabel: 'गावठी पेढा, पनीर आणि गावरान तुपाची उत्पादने',
+          caption: 'पेढा, पनीर व गावरान तूप',
+        },
+        {
+          id: 'customer-thank-you',
+          videoSrc: '/videos/customer-thank-you.mp4',
+          posterSrc: '/videos/customer-thankyou.png',
+          ariaLabel: 'ग्राहकांचे आभार मानणारा व्हिडिओ',
+          caption: 'मनःपूर्वक धन्यवाद',
+        },
+        {
+          id: 'customer-review-gaurav-malode',
+          videoSrc: '/videos/customer-review-gaurav-malode.mp4',
+          posterSrc: '/videos/image-gauravdada.png',
+          ariaLabel: 'गौरव दादा मालोदे यांचा ग्राहक अभिप्राय',
+          caption: 'गौरव दादा मालोदे यांचे आभार',
+        },
+        {
+          id: 'customer-review-pooja-tai',
+          videoSrc: '/videos/customer-review-pooja-tai.mp4',
+          posterSrc: '/videos/image-pooja.png',
+          ariaLabel: 'पूजा ताई यांचा ग्राहक अभिप्राय',
+          caption: 'पूजा ताईंचे आभार',
+        },
+      ],
+    },
+    contact: {
+      heading: 'थेट संपर्क साधा',
+      subtitle: 'ताज्या ऑर्डर किंवा नेवरगाव केंद्राशी WhatsApp वर संपर्क करा.',
+      ownerLabel: 'संचालक',
+      addressLabel: 'मुख्य केंद्र पत्ता',
+      addressValue: 'मुख्य रस्ता, नेवरगाव, जि. छत्रपती संभाजीनगर, महाराष्ट्र ४३१११०',
+      hoursLabel: 'वेळ',
+      hoursValue: 'सकाळी ७:०० ते रात्री ९:३०',
+      phoneLabel: 'फोन नंबर',
+      whatsappLabel: 'WhatsApp ऑर्डर',
+      whatsappValue: 'थेट WhatsApp वर ऑर्डर करा',
+      whatsappButton: 'आता ऑर्डर करा',
+      callButton: 'थेट कॉल करा',
+      whatsappPrefill: 'नमस्कार साईनाथ चोथे जी, मला गावठी पेढा मधून ऑर्डर द्यायची आहे.',
+      storeImageAlt: 'पितळी दिव्यासह पारंपरिक थाळीतील ताजे गावठी पेढे',
+    },
+    footer: {
+      tagline: 'नेवरगाव, छत्रपती संभाजीनगर येथून संपूर्ण महाराष्ट्रात शुद्ध गावठी पेढा, पनीर, खवा व गावरान तूप.',
+      copyright: '© 2026 Gavthi Pedha — Sainath Chothe. All rights reserved.',
+      cities: 'नेवरगाव, छत्रपती संभाजीनगर · संपूर्ण महाराष्ट्र',
+      whatsappLabel: 'WhatsApp वर संपर्क करा',
+    },
+    mobileBar: {
+      orderWhatsapp: 'आता ऑर्डर करा',
+      call: 'कॉल करा',
+    },
+  },
+  en: {
+    lang: 'en',
+    brand: {
+      name: 'Gavthi Pedha',
+      ownerName: 'Sainath Chothe',
+      ownerLabel: 'Owner',
+      locationShort: 'Nevargaon · All Maharashtra',
+      logoAlt: 'Gavthi Pedha — Nevargaon, Chhatrapati Sambhajinagar',
+      whatsappNumber: '919766086180',
+      phoneDisplay: '+91 97660 86180',
+      phoneHref: 'tel:+919766086180',
+    },
+    seo: {
+      title: 'Gavthi Pedha — Sainath Chothe | Nevargaon to All Maharashtra',
+      description:
+        'Order authentic Nevargaon Gavthi Pedha, Fresh Paneer, Danedar Khawa, and Pure Cow Ghee by Sainath Chothe across all Maharashtra directly on WhatsApp.',
+      ogLocale: 'en_IN',
+      areaServed: ['Maharashtra', 'Chhatrapati Sambhajinagar', 'Pune', 'Mumbai', 'Nashik'],
+      addressLocality: 'Nevargaon, Chhatrapati Sambhajinagar',
+      addressRegion: 'Maharashtra',
+      streetAddress: 'Main Road, Nevargaon',
+      postalCode: '431110',
+      openingHours: 'Mo-Su 07:00-21:30',
+    },
+    nav: {
+      products: 'Products',
+      whyUs: 'Why Us',
+      bulkOrders: 'Bulk Orders',
+      reviews: 'Review',
+      contact: 'Contact',
+      orderWhatsapp: 'Order Now',
+      openMenu: 'Open navigation menu',
+      closeMenu: 'Close navigation menu',
+      primaryNavLabel: 'Primary navigation',
+    },
+    hero: {
+      headline: 'Authentic Gavthi Pedha',
+      subheading: 'Fresh daily batch from pure desi cow milk — delivered across Maharashtra.',
+      primaryCta: 'Order Now',
+      secondaryCta: 'View Products',
+      whatsappPrefill:
+        'Hello Sainath ji, I would like to place an order for today’s fresh batch from Gavthi Pedha.',
+      villageBgAlt: '2D storybook illustration of a peaceful Maharashtra village with earthen homes and desi cow',
+      prevSlideLabel: 'Previous slide',
+      nextSlideLabel: 'Next slide',
+      slideDotLabel: (index) => `View slide ${index}`,
+      slides: [
+        {
+          src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+          alt: 'Gavthi Pedhewala gift box alongside authentic stamped Gavthi Pedha, Fresh Paneer, Danedar Khawa, and branded Cow Ghee jar',
+          caption: 'Pedha, Paneer, Khawa & Cow Ghee',
+        },
+        {
+          src: '/src/assets/images/real_hero_pedha_box_1796210043490.jpg',
+          alt: 'Godavari Udyog Samuh Gavthi Pedhewala signature box with freshly stamped tray of Gavthi Pedhas',
+          caption: 'Fresh Gavthi Pedha Box',
+        },
+        {
+          src: '/src/assets/images/brand_hero_ghee_dairy_boxes_1796209703556.jpg',
+          alt: 'Branded Cow Ghee jar, fresh Paneer on banana leaf, terracotta Danedar Khawa, and gift carton',
+          caption: 'Pure Cow Ghee, Paneer & Khawa',
+        },
+      ],
+      trustPoints: [
+        '100% pure desi milk',
+        'Zero preservatives',
+        'All Maharashtra delivery',
+      ],
+    },
+    products: {
+      heading: 'Fresh Products & Daily Rates',
+      subtitle: 'Pure village dairy essentials crafted fresh every morning.',
+      pureBadge: 'Pure & Fresh',
+      prevPhotoLabel: 'Previous photo',
+      nextPhotoLabel: 'Next photo',
+      items: [
+        {
+          id: 'gavthi-pedha',
+          category: 'sweet',
+          name: 'Gavthi Pedha',
+          pricePerKg: 480,
+          rateLabel: '₹480 / kg',
+          unitSuffix: 'kg',
+          ctaLabel: 'Order Now',
+          images: [
+            {
+              src: '/src/assets/images/real_pedha_plate_sunlit_1796210042801.jpg',
+              alt: 'Sunlit stoneware plate stacked with authentic stamped sunburst Gavthi Pedhas',
+            },
+            {
+              src: '/src/assets/images/real_hero_pedha_box_1796210043490.jpg',
+              alt: 'Branded Gavthi Pedhewala Nevargaonkar box beside open tray of freshly stamped Gavthi Pedhas',
+            },
+            {
+              src: '/src/assets/images/real_pedha_batch_tray_1796210044212.jpg',
+              alt: 'Freshly molded sunburst Gavthi Pedhas in stainless tray beside traditional red press and branded box',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'Branded Gavthi Pedhewala Nevargaonkar four-product assortment with stamped Gavthi Pedha',
+            },
+          ],
+        },
+        {
+          id: 'fresh-paneer',
+          category: 'paneer',
+          name: 'Fresh Paneer',
+          pricePerKg: 420,
+          rateLabel: '₹420 / kg',
+          unitSuffix: 'kg',
+          ctaLabel: 'Order Now',
+          images: [
+            {
+              src: '/src/assets/images/studio_paneer_sunlit_1796209280703.jpg',
+              alt: 'Sunlit studio shoot of fresh soft white paneer blocks on banana leaf with brass milk cup',
+            },
+            {
+              src: '/images/product-paneer.webp',
+              alt: 'Fresh cubes of pure desi cow paneer served on a banana leaf',
+            },
+            {
+              src: '/src/assets/images/paneer_fresh_curds_1796207837737.jpg',
+              alt: 'Fresh homemade paneer block and slices on rustic board with milk',
+            },
+            {
+              src: '/src/assets/images/paneer_milk_pails_1796207838755.jpg',
+              alt: 'Fresh desi paneer on green banana leaf beside traditional brass pot',
+            },
+          ],
+        },
+        {
+          id: 'danedar-khawa',
+          category: 'khawa',
+          name: 'Danedar Khawa',
+          pricePerKg: 440,
+          rateLabel: '₹440 / kg',
+          unitSuffix: 'kg',
+          ctaLabel: 'Order Now',
+          images: [
+            {
+              src: '/src/assets/images/studio_khawa_kulhad_1796209263454.jpg',
+              alt: 'Sunlit studio bowl of fresh grainy Danedar Khawa beside green cardamom pods',
+            },
+            {
+              src: '/images/product-khawa.webp',
+              alt: 'Clay pot filled with fresh grainy Danedar Khawa',
+            },
+            {
+              src: '/src/assets/images/khawa_kadhai_simmer_1796207839365.jpg',
+              alt: 'Slow-cooked grainy Danedar Khawa simmered in traditional iron kadhai',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'Fresh Danedar Khawa alongside authentic Gavthi Pedha and desi cow ghee',
+            },
+          ],
+        },
+        {
+          id: 'pure-cow-ghee',
+          category: 'ghee',
+          name: 'Pure Cow Ghee',
+          pricePerKg: 1400,
+          rateLabel: '₹1,400 / kg',
+          unitSuffix: 'kg',
+          ctaLabel: 'Order Now',
+          images: [
+            {
+              src: '/src/assets/images/studio_ghee_apothecary_1796209263260.jpg',
+              alt: 'Sunlit crystal glass jar of golden granular Desi Cow Ghee with brass spoon',
+            },
+            {
+              src: '/src/assets/images/brand_hero_ghee_dairy_boxes_1796209703556.jpg',
+              alt: 'Branded Gavthi Pedhewala cow ghee jar with burlap lid and fresh dairy assortment',
+            },
+            {
+              src: '/src/assets/images/ghee_pouring_spoon_1796207838671.jpg',
+              alt: 'Brass spoon pouring golden granular pure desi cow ghee into katori',
+            },
+            {
+              src: '/src/assets/images/real_hero_four_products_1796210045730.jpg',
+              alt: 'Pure Cow Ghee jar with Gavthi Pedhewala Nevargaonkar product range',
+            },
+          ],
+        },
+      ],
+    },
+    orderModal: {
+      title: 'Order Details',
+      closeLabel: 'Close order dialog',
+      productLabel: 'Selected Product',
+      rateLabel: 'Rate',
+      weightLabel: 'Select Quantity (kg)',
+      customKgLabel: 'Or enter custom kg',
+      customKgPlaceholder: 'e.g. 1.5',
+      kgUnit: 'kg',
+      presets: [
+        { kg: 0.25, label: '250g' },
+        { kg: 0.5, label: '500g' },
+        { kg: 1, label: '1 kg' },
+        { kg: 2, label: '2 kg' },
+        { kg: 5, label: '5 kg' },
+      ],
+      sweetnessLabel: 'Sweetness Preference',
+      sweetnessOptions: [
+        { value: 'Regular Traditional Sweet', label: 'Regular Sweet' },
+        { value: 'Low Sugar', label: 'Low Sugar' },
+      ],
+      packingLabel: 'Packing Preference',
+      packingOptions: [
+        { value: 'Standard Fresh Pack', label: 'Standard Pack' },
+        { value: 'Festive Gift Box', label: 'Gift Box Pack' },
+      ],
+      estimatedTotalLabel: 'Estimated Total',
+      nameLabel: 'Your Full Name',
+      namePlaceholder: 'e.g. Amol Patil',
+      mobileLabel: 'Mobile Number',
+      mobilePlaceholder: '10-digit mobile number',
+      addressLabel: 'City / Delivery Address',
+      addressPlaceholder: 'e.g. Pune / Nashik / Chh. Sambhajinagar',
+      submitButton: 'Order on WhatsApp',
+      validation: {
+        kgInvalid: 'Please select or enter at least 0.25 kg.',
+        nameRequired: 'Please enter your name (at least 2 characters).',
+        mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
+        addressRequired: 'Please enter your city or delivery address.',
+      },
+      readyTitle: 'Order summary is ready',
+      readyHint: 'Tap below if WhatsApp did not open automatically.',
+      openWhatsappButton: 'Open WhatsApp',
+      whatsappOrderTemplate: ({
+        productName,
+        rateLabel,
+        weightKg,
+        estimatedTotal,
+        sweetness,
+        packing,
+        customerName,
+        mobile,
+        address,
+      }) =>
+        `Hello Sainath Chothe ji (Gavthi Pedha), I would like to place an order:\n• Product: ${productName} (${rateLabel})\n• Weight: ${weightKg} kg\n• Estimated Total: ₹${estimatedTotal}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\nPlease confirm availability.`,
+    },
+    whyUs: {
+      heading: 'Why Gavthi Pedha',
+      subtitle: 'Fresh, pure dairy essentials crafted in Nevargaon and delivered across Maharashtra.',
+      story:
+        'Led by Sainath Chothe in Nevargaon, our dairy partners with trusted local cow farmers every morning to craft pure pedha, fresh paneer, grainy khawa, and desi ghee. Every batch is slow-cooked cleanly and packed fresh for homes across Maharashtra.',
+      villageHorizonAlt: '2D cartoon panorama of Maharashtra village homes, trees, well, and grazing cows',
+      stats: [
+        { value: '100%', label: 'Pure Cow Milk' },
+        { value: '25+', label: 'Local Farmers' },
+        { value: 'All MH', label: 'Statewide Delivery' },
+      ],
+      features: [
+        {
+          id: 'milk',
+          title: 'Pure Desi Milk',
+          description: 'Unadulterated farm-sourced cow milk with zero milk powder.',
+        },
+        {
+          id: 'khawa',
+          title: 'Slow-Cooked Khawa',
+          description: 'Simmered gently in heavy iron kadhais for rich aroma.',
+        },
+        {
+          id: 'purity',
+          title: 'Zero Preservatives',
+          description: 'Only natural cardamom and saffron—never chemicals.',
+        },
+        {
+          id: 'delivery',
+          title: 'All Maharashtra Delivery',
+          description: 'Freshly packed batches dispatched reliably across Maharashtra.',
+        },
+      ],
+      craftReelsHeading: 'Gavthi Pedha & Dairy Products',
+      craftReels: [
+        {
+          id: 'pedha-authentic-taste',
+          videoSrc: '/videos/gavthi-pedha-authentic-taste.mp4',
+          posterSrc: '/videos/gavathi-pedha-authetic.png',
+          ariaLabel: 'The authentic taste of Gavthi Pedha',
+          caption: 'Authentic Gavthi Pedha',
+        },
+        {
+          id: 'pedha-brand-reel',
+          videoSrc: '/videos/gavthi-pedha-brand-reel.mp4',
+          posterSrc: '/videos/gavathi-pedha-brand.png',
+          ariaLabel: 'Gavthi Pedhewala brand video',
+          caption: 'Gavthi Pedhewala',
+        },
+        {
+          id: 'pedha-order-promo',
+          videoSrc: '/videos/pedha-order-promo.mp4',
+          posterSrc: '/videos/pedha-order-promo.png',
+          ariaLabel: 'An invitation to order Gavthi Pedha',
+          caption: 'Place an Order',
+        },
+        {
+          id: 'pedha-business-journey',
+          videoSrc: '/videos/pedha-business-journey.mp4',
+          posterSrc: '/videos/gavathi-pedha-jopurney.png',
+          ariaLabel: 'Customer appreciation for the Gavthi Pedha journey',
+          caption: 'How is Gavthi Pedha made?',
+        },
+      ],
+    },
+    bulkOrders: {
+      heading: 'Bulk & Festival Orders',
+      subtitle: 'Fresh wedding and festival batches delivered across Maharashtra.',
+      benefits: [
+        'Custom Nevargaonkar pedha boxes for weddings and ceremonies',
+        'Festive gift hampers with clean traditional packaging',
+        'Low-sugar pedha batches prepared on advance request',
+      ],
+      callPrompt: 'WhatsApp or call Sainath Chothe directly for urgent bookings:',
+      form: {
+        nameLabel: 'Full Name',
+        namePlaceholder: 'e.g. Amol Patil',
+        mobileLabel: 'Mobile Number',
+        mobilePlaceholder: '10-digit mobile number',
+        productLabel: 'Select Product',
+        quantityLabel: 'Quantity',
+        quantities: [
+          { value: '500g', label: '500g' },
+          { value: '1 kg', label: '1 kg' },
+          { value: '2 kg', label: '2 kg' },
+          { value: '5 kg', label: '5 kg' },
+          { value: '10 kg', label: '10 kg' },
+          { value: '20 kg', label: '20 kg' },
+        ],
+        deliveryLabel: 'City & Delivery Date',
+        deliveryPlaceholder: 'e.g. Pune / Nashik / Mumbai — 15 December',
+        notesLabel: 'Notes (Optional)',
+        notesPlaceholder: 'e.g. Need low-sugar pedha or festive gift boxes',
+        submitButton: 'Send on WhatsApp',
+        validation: {
+          nameRequired: 'Please enter your full name (at least 2 characters).',
+          mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
+          deliveryRequired: 'Please enter the delivery city and date.',
+        },
+        confirmationTitle: 'Your enquiry is ready',
+        confirmationHint:
+          'Tap the button below if WhatsApp did not open automatically.',
+        openWhatsappButton: 'Open in WhatsApp',
+        whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
+          `Hello Sainath Chothe ji, I would like to enquire about a bulk/event order:\n• Name: ${name}\n• Mobile: ${mobile}\n• Product: ${product}\n• Quantity: ${quantity}\n• City & Date: ${delivery}${notes ? `\n• Notes: ${notes}` : ''}\nPlease confirm availability.`,
+      },
+    },
+    reviews: {
+      heading: 'Customer Reviews',
+      subtitle: 'Experiences and appreciation from our customers.',
+      labels: {
+        playLabel: 'Play video',
+        pauseLabel: 'Pause video',
+        muteLabel: 'Mute video',
+        unmuteLabel: 'Unmute video',
+        expandLabel: 'Open full view',
+        closeLabel: 'Close video',
+        prevLabel: 'Previous reel',
+        nextLabel: 'Next reel',
+        reelAriaPrefix: 'Reel',
+      },
+      items: [
+        {
+          id: 'pure-dairy-products',
+          videoSrc: '/videos/pure-dairy-products.mp4',
+          posterSrc: '/videos/pure-dairy-product.png',
+          ariaLabel: 'Gavthi Pedha, paneer, and cow ghee products',
+          caption: 'Pedha, Paneer & Cow Ghee',
+        },
+        {
+          id: 'customer-thank-you',
+          videoSrc: '/videos/customer-thank-you.mp4',
+          posterSrc: '/videos/customer-thankyou.png',
+          ariaLabel: 'A video thanking a customer',
+          caption: 'Thank you',
+        },
+        {
+          id: 'customer-review-gaurav-malode',
+          videoSrc: '/videos/customer-review-gaurav-malode.mp4',
+          posterSrc: '/videos/image-gauravdada.png',
+          ariaLabel: 'Customer review from Gaurav Malode',
+          caption: 'Thank you, Gaurav Malode',
+        },
+        {
+          id: 'customer-review-pooja-tai',
+          videoSrc: '/videos/customer-review-pooja-tai.mp4',
+          posterSrc: '/videos/image-pooja.png',
+          ariaLabel: 'Customer review from Pooja Tai',
+          caption: 'Thank you, Pooja Tai',
+        },
+      ],
+    },
+    contact: {
+      heading: 'Visit or Contact Us',
+      subtitle: 'Connect on WhatsApp for daily orders across Maharashtra.',
+      ownerLabel: 'Owner',
+      addressLabel: 'Dairy Kitchen Address',
+      addressValue: 'Main Road, Nevargaon, Chhatrapati Sambhajinagar, Maharashtra 431110',
+      hoursLabel: 'Hours',
+      hoursValue: '7:00 AM to 9:30 PM Daily',
+      phoneLabel: 'Phone',
+      whatsappLabel: 'WhatsApp Ordering',
+      whatsappValue: 'Direct WhatsApp Order Support',
+      whatsappButton: 'Order Now',
+      callButton: 'Call Now',
+      whatsappPrefill: 'Hello Sainath Chothe ji, I would like to place an order with Gavthi Pedha.',
+      storeImageAlt: 'Platter of handcrafted golden Gavthi Pedha with brass diya',
+    },
+    footer: {
+      tagline: 'Pure desi cow milk pedha, paneer, khawa & cow ghee crafted in Nevargaon and delivered across Maharashtra.',
+      copyright: '© 2026 Gavthi Pedha — Sainath Chothe. All rights reserved.',
+      cities: 'Nevargaon, Chhatrapati Sambhajinagar · All Maharashtra',
+      whatsappLabel: 'Chat on WhatsApp',
+    },
+    mobileBar: {
+      orderWhatsapp: 'Order Now',
+      call: 'Call',
+    },
+  },
+};

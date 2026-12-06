@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF6E5;
+  --color-cream-alt: #FBF0D9;
+  --color-caramel: #8B5A2B;
+  --color-turmeric: #E8A317;
+  --color-turmeric-hover: #D4910F;
+  --color-terracotta: #7A2E1D;
+  --color-terracotta-dark: #5C2012;
+  --color-leaf: #4F6B3A;
+  --color-ink: #2D1B10;
+  --color-muted: #6E4F33;
+  --color-card-border: #E5D4B3;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1FB858;
+
+  --font-heading-en: "Poppins", sans-serif;
+  --font-body-en: "Plus Jakarta Sans", sans-serif;
+  --font-mr: "Baloo 2", sans-serif;
+}
+
+:root {
+  --surface-cream: #FFF6E5;
+  --surface-cream-alt: #FBF0D9;
+  --brand-caramel: #8B5A2B;
+  --brand-turmeric: #E8A317;
+  --brand-terracotta: #7A2E1D;
+  --brand-terracotta-dark: #5C2012;
+  --brand-leaf: #4F6B3A;
+  --text-dark: #2D1B10;
+  --text-muted: #6E4F33;
+  --card-bg: #FFFDF9;
+  --card-border: #E5D4B3;
+  --card-shadow: 0 4px 14px rgba(122, 46, 29, 0.06);
+  --card-shadow-hover: 0 10px 24px rgba(122, 46, 29, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: var(--surface-cream);
+    color: var(--text-dark);
+  }
+
+  body {
+    font-family: var(--font-body-en);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    background-color: var(--surface-cream);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 17px;
+    }
+  }
+
+  html[lang="mr"] body {
+    font-family: var(--font-mr);
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading-en);
+    font-weight: 600;
+    color: var(--brand-caramel);
+    text-wrap: balance;
+  }
+
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3 {
+    font-family: var(--font-mr);
+    font-weight: 700;
+  }
+}
+
+/* Sections render immediately visible with smooth motion preference support */
+.fade-in-section {
+  opacity: 1;
+  transform: none;
+}
+
+/* Gentle 2D village animations (compositor-only) */
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes birdGlide {
+  0% {
+    transform: translate3d(-12px, 0px, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(14px, -6px, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-12px, 0px, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes sunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes cowBreath {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes studioPan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDrift 22s ease-in-out infinite;
+}
+
+.animate-cloud-fast {
+  animation: cloudDrift 16s ease-in-out infinite reverse;
+}
+
+.animate-bird-glide {
+  animation: birdGlide 9s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sunPulse 7s ease-in-out infinite;
+}
+
+.animate-cow-breath {
+  animation: cowBreath 5s ease-in-out infinite;
+}
+
+.animate-studio-pan {
+  animation: studioPan 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-in-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-cloud-slow,
+  .animate-cloud-fast,
+  .animate-bird-glide,
+  .animate-sun-pulse,
+  .animate-cow-breath,
+  .animate-studio-pan {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-turmeric);
+  outline-offset: 2px;
+}
