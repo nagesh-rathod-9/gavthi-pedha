@@ -13,7 +13,7 @@ export interface ProductTranslation {
   name: string;
   pricePerKg: number;
   rateLabel: string;
-  unitSuffix: string;
+  rateAmountLabel: string;
   ctaLabel: string;
   images: ProductImageItem[];
 }
@@ -99,10 +99,8 @@ export interface TranslationSchema {
     productLabel: string;
     rateLabel: string;
     weightLabel: string;
-    customKgLabel: string;
-    customKgPlaceholder: string;
-    kgUnit: string;
-    presets: { kg: number; label: string }[];
+    weights: { grams: number; label: string }[];
+    moreOptionsLabel: string;
     sweetnessLabel: string;
     sweetnessOptions: { value: string; label: string }[];
     packingLabel: string;
@@ -116,7 +114,6 @@ export interface TranslationSchema {
     addressPlaceholder: string;
     submitButton: string;
     validation: {
-      kgInvalid: string;
       nameRequired: string;
       mobileInvalid: string;
       addressRequired: string;
@@ -126,8 +123,7 @@ export interface TranslationSchema {
     openWhatsappButton: string;
     whatsappOrderTemplate: (data: {
       productName: string;
-      rateLabel: string;
-      weightKg: number;
+      weightGrams: number;
       estimatedTotal: number;
       sweetness?: string;
       packing: string;
@@ -274,7 +270,7 @@ export const translations: Record<Language, TranslationSchema> = {
       primaryCta: 'आता ऑर्डर करा',
       secondaryCta: 'उत्पादने पहा',
       whatsappPrefill:
-        'नमस्कार साईनाथ जी, मला गावठी पेढा मधून आजच्या ताज्या बॅचची ऑर्डर द्यायची आहे.',
+        'नमस्कार, मला गावठी पेढा मधून आजच्या ताज्या बॅचची ऑर्डर द्यायची आहे.',
       villageBgAlt: 'महाराष्ट्रातील हिरवेगार गाव, देशी गाय आणि पारंपरिक घरांचे चित्र',
       prevSlideLabel: 'मागील फोटो पहा',
       nextSlideLabel: 'पुढील फोटो पहा',
@@ -315,8 +311,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'गावठी पेढा',
           pricePerKg: 800,
           rateLabel: '₹४०० / ५०० ग्रॅम',
-          unitSuffix: '५०० ग्रॅम',
-          ctaLabel: 'आता ऑर्डर करा',
+          rateAmountLabel: '₹४००',
+          ctaLabel: 'ऑर्डर करा',
           images: [
             {
               src: '/src/assets/images/real_pedha_plate_sunlit_1796210042801.jpg',
@@ -342,8 +338,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'मलई पनीर',
           pricePerKg: 500,
           rateLabel: '₹२५० / ५०० ग्रॅम',
-          unitSuffix: '५०० ग्रॅम',
-          ctaLabel: 'आता ऑर्डर करा',
+          rateAmountLabel: '₹२५०',
+          ctaLabel: 'ऑर्डर करा',
           images: [
             {
               src: '/src/assets/images/studio_paneer_sunlit_1796209280703.jpg',
@@ -369,8 +365,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'दाणेदार खवा',
           pricePerKg: 600,
           rateLabel: '₹३०० / ५०० ग्रॅम',
-          unitSuffix: '५०० ग्रॅम',
-          ctaLabel: 'आता ऑर्डर करा',
+          rateAmountLabel: '₹३००',
+          ctaLabel: 'ऑर्डर करा',
           images: [
             {
               src: '/src/assets/images/studio_khawa_kulhad_1796209263454.jpg',
@@ -396,8 +392,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'शुद्ध गावरान तूप',
           pricePerKg: 2000,
           rateLabel: '₹१,००० / ५०० ग्रॅम',
-          unitSuffix: '५०० ग्रॅम',
-          ctaLabel: 'आता ऑर्डर करा',
+          rateAmountLabel: '₹१,०००',
+          ctaLabel: 'ऑर्डर करा',
           images: [
             {
               src: '/src/assets/images/studio_ghee_apothecary_1796209263260.jpg',
@@ -424,17 +420,13 @@ export const translations: Record<Language, TranslationSchema> = {
       closeLabel: 'ऑर्डर फॉर्म बंद करा',
       productLabel: 'निवडलेला पदार्थ',
       rateLabel: '५०० ग्रॅमचा दर',
-      weightLabel: 'किती किलो हवे? (वजन निवडा)',
-      customKgLabel: 'किंवा स्वतः किलो लिहा',
-      customKgPlaceholder: 'उदा. 1.5',
-      kgUnit: 'किलो',
-      presets: [
-        { kg: 0.25, label: '२५० ग्रॅम' },
-        { kg: 0.5, label: '५०० ग्रॅम' },
-        { kg: 1, label: '१ किलो' },
-        { kg: 2, label: '२ किलो' },
-        { kg: 5, label: '५ किलो' },
+      weightLabel: 'पॅकचे वजन',
+      weights: [
+        { grams: 250, label: '२५० ग्रॅम' },
+        { grams: 500, label: '५०० ग्रॅम' },
+        { grams: 1000, label: '१००० ग्रॅम' },
       ],
+      moreOptionsLabel: 'अतिरिक्त पर्याय (ऐच्छिक)',
       sweetnessLabel: 'साखरेचे प्रमाण',
       sweetnessOptions: [
         { value: 'नियमित पारंपरिक गोड', label: 'नियमित गोड' },
@@ -454,7 +446,6 @@ export const translations: Record<Language, TranslationSchema> = {
       addressPlaceholder: 'उदा. पुणे / नाशिक / छ. संभाजीनगर',
       submitButton: 'WhatsApp वर ऑर्डर पाठवा',
       validation: {
-        kgInvalid: 'कृपया किमान ०.२५ किलो वजन निवडा किंवा लिहा.',
         nameRequired: 'कृपया किमान २ अक्षरांचे नाव लिहा.',
         mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
         addressRequired: 'कृपया तुमचे शहर, गाव किंवा पत्ता लिहा.',
@@ -464,8 +455,7 @@ export const translations: Record<Language, TranslationSchema> = {
       openWhatsappButton: 'WhatsApp मध्ये उघडा',
       whatsappOrderTemplate: ({
         productName,
-        rateLabel,
-        weightKg,
+        weightGrams,
         estimatedTotal,
         sweetness,
         packing,
@@ -473,7 +463,7 @@ export const translations: Record<Language, TranslationSchema> = {
         mobile,
         address,
       }) =>
-        `नमस्कार साईनाथ चोथे जी (गावठी पेढा), मला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n• पदार्थ: ${productName} (${rateLabel})\n• वजन: ${weightKg} किलो\n• अंदाजे रक्कम: ₹${estimatedTotal}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n• पत्ता: ${address}\nकृपया ऑर्डरची खात्री कळवा.`,
+        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n• पदार्थ: ${productName}\n• वजन: ${weightGrams.toLocaleString('mr-IN')} ग्रॅम\n• अंदाजे रक्कम: ₹${estimatedTotal.toLocaleString('mr-IN')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n• पत्ता: ${address}\n\nकृपया ऑर्डरची उपलब्धता व पुष्टी कळवा.`,
     },
     whyUs: {
       heading: 'गावठी पेढा का निवडावा',
@@ -641,7 +631,7 @@ export const translations: Record<Language, TranslationSchema> = {
       whatsappValue: 'थेट WhatsApp वर ऑर्डर करा',
       whatsappButton: 'आता ऑर्डर करा',
       callButton: 'थेट कॉल करा',
-      whatsappPrefill: 'नमस्कार साईनाथ चोथे जी, मला गावठी पेढा मधून ऑर्डर द्यायची आहे.',
+      whatsappPrefill: 'नमस्कार, मला गावठी पेढा मधून ऑर्डर द्यायची आहे.',
     },
     footer: {
       tagline: '',
@@ -696,7 +686,7 @@ export const translations: Record<Language, TranslationSchema> = {
       primaryCta: 'Order Now',
       secondaryCta: 'View Products',
       whatsappPrefill:
-        'Hello Sainath ji, I would like to place an order for today’s fresh batch from Gavthi Pedha.',
+        'Hello, I would like to place an order for today’s fresh batch from Gavthi Pedha.',
       villageBgAlt: '2D storybook illustration of a peaceful Maharashtra village with earthen homes and desi cow',
       prevSlideLabel: 'Previous slide',
       nextSlideLabel: 'Next slide',
@@ -737,8 +727,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Gavthi Pedha',
           pricePerKg: 800,
           rateLabel: '₹400 / 500g',
-          unitSuffix: '500g',
-          ctaLabel: 'Order Now',
+          rateAmountLabel: '₹400',
+          ctaLabel: 'Order',
           images: [
             {
               src: '/src/assets/images/real_pedha_plate_sunlit_1796210042801.jpg',
@@ -764,8 +754,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Malai Paneer',
           pricePerKg: 500,
           rateLabel: '₹250 / 500g',
-          unitSuffix: '500g',
-          ctaLabel: 'Order Now',
+          rateAmountLabel: '₹250',
+          ctaLabel: 'Order',
           images: [
             {
               src: '/src/assets/images/studio_paneer_sunlit_1796209280703.jpg',
@@ -791,8 +781,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Khava',
           pricePerKg: 600,
           rateLabel: '₹300 / 500g',
-          unitSuffix: '500g',
-          ctaLabel: 'Order Now',
+          rateAmountLabel: '₹300',
+          ctaLabel: 'Order',
           images: [
             {
               src: '/src/assets/images/studio_khawa_kulhad_1796209263454.jpg',
@@ -818,8 +808,8 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Pure Cow Ghee',
           pricePerKg: 2000,
           rateLabel: '₹1,000 / 500g',
-          unitSuffix: '500g',
-          ctaLabel: 'Order Now',
+          rateAmountLabel: '₹1,000',
+          ctaLabel: 'Order',
           images: [
             {
               src: '/src/assets/images/studio_ghee_apothecary_1796209263260.jpg',
@@ -846,17 +836,13 @@ export const translations: Record<Language, TranslationSchema> = {
       closeLabel: 'Close order dialog',
       productLabel: 'Selected Product',
       rateLabel: '500g Rate',
-      weightLabel: 'Select Quantity (kg)',
-      customKgLabel: 'Or enter custom kg',
-      customKgPlaceholder: 'e.g. 1.5',
-      kgUnit: 'kg',
-      presets: [
-        { kg: 0.25, label: '250g' },
-        { kg: 0.5, label: '500g' },
-        { kg: 1, label: '1 kg' },
-        { kg: 2, label: '2 kg' },
-        { kg: 5, label: '5 kg' },
+      weightLabel: 'Pack size',
+      weights: [
+        { grams: 250, label: '250g' },
+        { grams: 500, label: '500g' },
+        { grams: 1000, label: '1000g' },
       ],
+      moreOptionsLabel: 'Optional preferences',
       sweetnessLabel: 'Sweetness Preference',
       sweetnessOptions: [
         { value: 'Regular Traditional Sweet', label: 'Regular Sweet' },
@@ -876,7 +862,6 @@ export const translations: Record<Language, TranslationSchema> = {
       addressPlaceholder: 'e.g. Pune / Nashik / Chh. Sambhajinagar',
       submitButton: 'Order on WhatsApp',
       validation: {
-        kgInvalid: 'Please select or enter at least 0.25 kg.',
         nameRequired: 'Please enter your name (at least 2 characters).',
         mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
         addressRequired: 'Please enter your city or delivery address.',
@@ -886,8 +871,7 @@ export const translations: Record<Language, TranslationSchema> = {
       openWhatsappButton: 'Open WhatsApp',
       whatsappOrderTemplate: ({
         productName,
-        rateLabel,
-        weightKg,
+        weightGrams,
         estimatedTotal,
         sweetness,
         packing,
@@ -895,7 +879,7 @@ export const translations: Record<Language, TranslationSchema> = {
         mobile,
         address,
       }) =>
-        `Hello Sainath Chothe (Gavthi Pedha), I would like to place an order:\n• Product: ${productName} (${rateLabel})\n• Weight: ${weightKg} kg\n• Estimated Total: ₹${estimatedTotal}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\nPlease confirm availability.`,
+        `Hello,\nI would like to place the following order:\n\n*Order details*\n• Product: ${productName}\n• Weight: ${weightGrams.toLocaleString('en-IN')}g\n• Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\nPlease confirm availability and the order.`,
     },
     whyUs: {
       heading: 'Why Gavthi Pedha',
@@ -1000,7 +984,7 @@ export const translations: Record<Language, TranslationSchema> = {
           'Tap the button below if WhatsApp did not open automatically.',
         openWhatsappButton: 'Open in WhatsApp',
         whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
-          `Hello Sainath Chothe ji, I would like to enquire about a bulk/event order:\n• Name: ${name}\n• Mobile: ${mobile}\n• Product: ${product}\n• Quantity: ${quantity}\n• City & Date: ${delivery}${notes ? `\n• Notes: ${notes}` : ''}\nPlease confirm availability.`,
+          `Hello,\nI would like to enquire about a bulk/event order:\n• Name: ${name}\n• Mobile: ${mobile}\n• Product: ${product}\n• Quantity: ${quantity}\n• City & Date: ${delivery}${notes ? `\n• Notes: ${notes}` : ''}\nPlease confirm availability.`,
       },
     },
     reviews: {
@@ -1063,7 +1047,7 @@ export const translations: Record<Language, TranslationSchema> = {
       whatsappValue: 'Direct WhatsApp Order Support',
       whatsappButton: 'Order Now',
       callButton: 'Call Now',
-      whatsappPrefill: 'Hello Sainath Chothe ji, I would like to place an order with Gavthi Pedha.',
+      whatsappPrefill: 'Hello, I would like to place an order with Gavthi Pedha.',
     },
     footer: {
       tagline: 'Pure desi cow milk pedha, paneer, khawa & cow ghee crafted in Nevargaon and delivered across Maharashtra.',

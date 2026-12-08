@@ -13,7 +13,6 @@ export interface ProductOrderModalProps {
 }
 
 interface ModalErrors {
-  kg?: string;
   name?: string;
   mobile?: string;
   address?: string;
@@ -27,8 +26,7 @@ export function ProductOrderModal({
   whatsappNumber,
   onClose,
 }: ProductOrderModalProps) {
-  const [selectedId, setSelectedId] = useState(initialProduct?.id ?? products[0]?.id ?? '');
-  const [weightKg, setWeightKg] = useState<string>('0.5');
+  const [weightGrams, setWeightGrams] = useState<string>('500');
   const [sweetness, setSweetness] = useState(modalText.sweetnessOptions[0].value);
   const [packing, setPacking] = useState(modalText.packingOptions[0].value);
   const [name, setName] = useState('');
@@ -38,13 +36,12 @@ export function ProductOrderModal({
   const [readyUrl, setReadyUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isOpen && initialProduct) {
-      setSelectedId(initialProduct.id);
-      setWeightKg('0.5');
+    if (isOpen) {
+      setWeightGrams('500');
       setErrors({});
       setReadyUrl(null);
     }
-  }, [isOpen, initialProduct]);
+  }, [isOpen]);
 
   useEffect(() => {
     setSweetness(modalText.sweetnessOptions[0].value);
@@ -62,12 +59,10 @@ export function ProductOrderModal({
 
   if (!isOpen) return null;
 
-  const activeProduct = products.find((p) => p.id === selectedId) ?? products[0];
-  const numericKg = parseFloat(weightKg);
-  const isValidKg = !Number.isNaN(numericKg) && numericKg >= 0.25;
-  const estimatedTotal = isValidKg
-    ? Math.round(numericKg * activeProduct.pricePerKg)
-    : 0;
+  const activeProduct =
+    products.find((product) => product.id === initialProduct?.id) ?? products[0];
+  const selectedGrams = Number(weightGrams);
+  const estimatedTotal = Math.round((selectedGrams * activeProduct.pricePerKg) / 1000);
 
   const showSweetnessField =
     activeProduct.category === 'sweet' || activeProduct.category === 'khawa';
@@ -79,7 +74,6 @@ export function ProductOrderModal({
     const cleanAddress = address.trim();
 
     const nextErrors: ModalErrors = {};
-    if (!isValidKg) nextErrors.kg = modalText.validation.kgInvalid;
     if (cleanName.length < 2) nextErrors.name = modalText.validation.nameRequired;
     if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
       nextErrors.mobile = modalText.validation.mobileInvalid;
@@ -96,8 +90,7 @@ export function ProductOrderModal({
 
     const message = modalText.whatsappOrderTemplate({
       productName: activeProduct.name,
-      rateLabel: activeProduct.rateLabel,
-      weightKg: numericKg,
+      weightGrams: selectedGrams,
       estimatedTotal,
       sweetness: showSweetnessField ? sweetness : undefined,
       packing,
@@ -129,9 +122,9 @@ export function ProductOrderModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-[540px] bg-[#FFFDF9] rounded-[2px] border border-[#E5D4B3] shadow-[0_18px_40px_rgba(45,27,16,0.28)] my-auto">
+      <div className="w-full max-w-[480px] max-h-[calc(100dvh-24px)] overflow-y-auto bg-[#FFFDF9] rounded-[2px] border border-[#E5D4B3] shadow-[0_18px_40px_rgba(45,27,16,0.28)] my-auto">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#7A2E1D] text-[#FFF6E5] rounded-t-[2px]">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-2.5 bg-[#7A2E1D] text-[#FFF6E5] rounded-t-[2px]">
           <h2 id="order-modal-title" className="text-[18px] sm:text-[20px] font-semibold text-[#FFF6E5]">
             {modalText.title}
           </h2>
@@ -146,162 +139,102 @@ export function ProductOrderModal({
         </div>
 
         {/* Selected Product Summary Strip */}
-        <div className="px-4 sm:px-6 py-3 bg-[#FBF0D9] border-b border-[#E5D4B3] flex items-center gap-3.5">
+        <div className="px-4 py-2.5 bg-[#FBF0D9] border-b border-[#E5D4B3] flex items-center gap-3">
           <img
             src={activeProduct.images[0]?.src}
             alt={activeProduct.images[0]?.alt ?? activeProduct.name}
-            className="w-16 h-12 rounded-[2px] object-cover border border-[#E5D4B3] shrink-0"
+            className="w-12 h-10 rounded-[2px] object-cover border border-[#E5D4B3] shrink-0"
           />
           <div className="flex-1 min-w-0">
-            <div className="text-[14px] text-[#6E4F33]">{modalText.productLabel}</div>
-            <div className="text-[16px] sm:text-[17px] font-bold text-[#2D1B10] truncate">
+            <div className="text-[13px] text-[#6E4F33]">{modalText.productLabel}</div>
+            <div className="text-[15px] font-bold text-[#2D1B10] truncate">
               {activeProduct.name}
-            </div>
-          </div>
-          <div className="text-right shrink-0">
-            <div className="text-[14px] text-[#6E4F33]">{modalText.rateLabel}</div>
-            <div className="text-[16px] font-bold text-[#7A2E1D] tabular-nums">
-              {activeProduct.rateLabel}
             </div>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="p-4 sm:p-6 space-y-4">
-          {/* Product Selector + Weight */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label htmlFor="modal-product" className="block text-[14px] font-medium text-[#2D1B10] mb-1">
-                {modalText.productLabel}
-              </label>
-              <select
-                id="modal-product"
-                value={selectedId}
-                onChange={(e) => {
-                  setSelectedId(e.target.value);
-                  setReadyUrl(null);
-                }}
-                className={inputBase}
-              >
-                {products.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} ({p.rateLabel})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="modal-custom-kg" className="block text-[14px] font-medium text-[#2D1B10] mb-1">
-                {modalText.customKgLabel} ({modalText.kgUnit})
-              </label>
-              <input
-                id="modal-custom-kg"
-                type="number"
-                step="0.25"
-                min="0.25"
-                max="100"
-                value={weightKg}
-                onChange={(e) => {
-                  setWeightKg(e.target.value);
-                  setReadyUrl(null);
-                }}
-                placeholder={modalText.customKgPlaceholder}
-                className={`${inputBase} tabular-nums`}
-              />
-            </div>
+        <form onSubmit={handleSubmit} noValidate className="p-4 space-y-3">
+          <div>
+            <label htmlFor="modal-weight-grams" className="block text-[14px] font-medium text-[#2D1B10] mb-1">
+              {modalText.weightLabel}
+            </label>
+            <select
+              id="modal-weight-grams"
+              value={weightGrams}
+              onChange={(e) => {
+                setWeightGrams(e.target.value);
+                setReadyUrl(null);
+              }}
+              className={inputBase}
+            >
+              {modalText.weights.map((weight) => (
+                <option key={weight.grams} value={weight.grams}>
+                  {weight.label}
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* Quick Weight Preset Chips (2px radius) */}
-          <div>
-            <div className="text-[14px] font-medium text-[#2D1B10] mb-1.5">
-              {modalText.weightLabel}
-            </div>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-              {modalText.presets.map((preset) => {
-                const active = numericKg === preset.kg;
-                return (
-                  <button
-                    key={preset.kg}
-                    type="button"
-                    onClick={() => {
-                      setWeightKg(String(preset.kg));
-                      setErrors((prev) => ({ ...prev, kg: undefined }));
+          {/* Estimated Total Bar */}
+          <div className="px-3 py-2 rounded-[2px] bg-[#FBF0D9] border border-[#E5D4B3] flex items-center justify-between">
+            <span className="text-[15px] font-medium text-[#2D1B10]">
+              {modalText.estimatedTotalLabel}
+            </span>
+            <span className="text-[18px] font-bold text-[#7A2E1D] tabular-nums">
+              ₹{estimatedTotal.toLocaleString('en-IN')}
+            </span>
+          </div>
+
+          <details className="rounded-[2px] border border-[#E5D4B3]">
+            <summary className="min-h-[40px] px-3 flex items-center cursor-pointer text-[14px] font-medium text-[#6E4F33]">
+              {modalText.moreOptionsLabel}
+            </summary>
+            <div className={`grid grid-cols-1 ${showSweetnessField ? 'sm:grid-cols-2' : ''} gap-3 p-3 pt-0`}>
+              {showSweetnessField && (
+                <div>
+                  <label htmlFor="modal-sweetness" className="block text-[13px] font-medium text-[#2D1B10] mb-1">
+                    {modalText.sweetnessLabel}
+                  </label>
+                  <select
+                    id="modal-sweetness"
+                    value={sweetness}
+                    onChange={(e) => {
+                      setSweetness(e.target.value);
                       setReadyUrl(null);
                     }}
-                    className={`min-h-[40px] px-2 py-1.5 rounded-[2px] text-[14px] font-semibold border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#7A2E1D] text-[#FFF6E5] border-[#7A2E1D]'
-                        : 'bg-[#FFF6E5] text-[#2D1B10] border-[#E5D4B3] hover:border-[#8B5A2B]'
-                    }`}
+                    className={inputBase}
                   >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-            {errors.kg && (
-              <p role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
-                {errors.kg}
-              </p>
-            )}
-          </div>
+                    {modalText.sweetnessOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
-          {/* Product-Related Options: Sweetness (for Pedha/Khawa) & Packing */}
-          <div className={`grid grid-cols-1 ${showSweetnessField ? 'sm:grid-cols-2' : ''} gap-3.5`}>
-            {showSweetnessField && (
               <div>
-                <label htmlFor="modal-sweetness" className="block text-[14px] font-medium text-[#2D1B10] mb-1">
-                  {modalText.sweetnessLabel}
+                <label htmlFor="modal-packing" className="block text-[13px] font-medium text-[#2D1B10] mb-1">
+                  {modalText.packingLabel}
                 </label>
                 <select
-                  id="modal-sweetness"
-                  value={sweetness}
+                  id="modal-packing"
+                  value={packing}
                   onChange={(e) => {
-                    setSweetness(e.target.value);
+                    setPacking(e.target.value);
                     setReadyUrl(null);
                   }}
                   className={inputBase}
                 >
-                  {modalText.sweetnessOptions.map((opt) => (
+                  {modalText.packingOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
                       {opt.label}
                     </option>
                   ))}
                 </select>
               </div>
-            )}
-
-            <div>
-              <label htmlFor="modal-packing" className="block text-[14px] font-medium text-[#2D1B10] mb-1">
-                {modalText.packingLabel}
-              </label>
-              <select
-                id="modal-packing"
-                value={packing}
-                onChange={(e) => {
-                  setPacking(e.target.value);
-                  setReadyUrl(null);
-                }}
-                className={inputBase}
-              >
-                {modalText.packingOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
             </div>
-          </div>
-
-          {/* Estimated Total Bar */}
-          <div className="px-3.5 py-2.5 rounded-[2px] bg-[#FBF0D9] border border-[#E5D4B3] flex items-center justify-between">
-            <span className="text-[15px] font-medium text-[#2D1B10]">
-              {modalText.estimatedTotalLabel}
-            </span>
-            <span className="text-[20px] font-bold text-[#7A2E1D] tabular-nums">
-              ₹{estimatedTotal.toLocaleString('en-IN')}
-            </span>
-          </div>
+          </details>
 
           {/* Customer Name & Mobile */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

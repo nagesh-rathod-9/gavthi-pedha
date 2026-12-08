@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Leaf } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Leaf, Plus } from 'lucide-react';
 import type { ProductTranslation } from '../../content/translations';
 import { Card } from './Card';
 import { Button } from './Button';
@@ -132,13 +132,16 @@ export function ProductCard({
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5D4B3]">
-          <div className="text-[16px] font-bold text-[#7A2E1D] tabular-nums whitespace-nowrap">
-            {product.rateLabel}
+          <div className="flex min-w-0 items-baseline gap-2">
+            <div className="text-[24px] font-bold leading-none text-[#A51D2D] tabular-nums whitespace-nowrap">
+              {product.rateAmountLabel}
+            </div>
           </div>
           <Button
             variant="primary"
+            leftIcon={<Plus size={14} strokeWidth={2.25} />}
             onClick={() => onOrderClick(product)}
-            className="min-h-[40px] px-3 py-2 text-[14px] shrink-0"
+            className="!min-h-[34px] !gap-1.5 !px-2.5 !py-1.5 !text-[12px] !bg-[#A51D2D] !text-white !border-[#A51D2D] hover:!bg-[#7A2E1D] hover:!border-[#7A2E1D] shrink-0"
           >
             {product.ctaLabel}
           </Button>
