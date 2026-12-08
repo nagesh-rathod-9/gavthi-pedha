@@ -27,6 +27,9 @@ import { ReelsGrid, ReelsShowcase } from './components/ReelsShowcase';
 import { SectionHeader } from './components/SectionHeader';
 
 const LANG_STORAGE_KEY = 'gavthi_pedha_lang';
+const SITE_URL = 'https://gavthipedhewala.in/';
+const MAPS_LOCATION_URL =
+  'https://www.google.com/maps/search/?api=1&query=19.688631862256685%2C74.89622736673844';
 
 const NAV_SECTIONS = [
   { id: 'products', key: 'products' },
@@ -78,19 +81,38 @@ export default function App() {
     setMeta('meta[property="og:description"]', t.seo.description);
     setMeta('meta[property="og:site_name"]', t.brand.name);
     setMeta('meta[property="og:locale"]', t.seo.ogLocale);
+    setMeta('meta[property="og:url"]', SITE_URL);
     setMeta('meta[name="twitter:title"]', t.seo.title);
     setMeta('meta[name="twitter:description"]', t.seo.description);
+    const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.href = SITE_URL;
+    const socialImageUrl = new URL('/images/hero-packaging.webp', SITE_URL).href;
+    setMeta('meta[property="og:image"]', socialImageUrl);
+    setMeta(
+      'meta[property="og:image:alt"]',
+      lang === 'mr' ? 'गावठी पेढा आणि पारंपरिक पॅकिंग' : 'Gavthi Pedha in traditional packaging'
+    );
+    setMeta('meta[name="twitter:image"]', socialImageUrl);
 
     const jsonLdEl = document.getElementById('localbusiness-jsonld');
     if (jsonLdEl) {
       jsonLdEl.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
+        '@id': `${SITE_URL}#localbusiness`,
+        url: SITE_URL,
         name: t.brand.name,
         alternateName: lang === 'mr' ? 'Gavthi Pedha' : 'गावठी पेढा',
         founder: t.brand.ownerName,
         description: t.seo.description,
         telephone: t.brand.phoneDisplay,
+        image: socialImageUrl,
+        hasMap: MAPS_LOCATION_URL,
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 19.688631862256685,
+          longitude: 74.89622736673844,
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: t.seo.streetAddress,
@@ -101,6 +123,22 @@ export default function App() {
         },
         areaServed: t.seo.areaServed,
         openingHours: t.seo.openingHours,
+        makesOffer: t.products.items.map((product) => ({
+          '@type': 'Offer',
+          name: `${product.name} (${lang === 'mr' ? '५०० ग्रॅम' : '500g'})`,
+          price: Math.round(product.pricePerKg / 2),
+          priceCurrency: 'INR',
+          itemOffered: {
+            '@type': 'Product',
+            name: product.name,
+          },
+        })),
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: t.brand.phoneDisplay,
+          contactType: 'orders',
+          availableLanguage: ['Marathi', 'English'],
+        },
       });
     }
   }, [lang, t]);

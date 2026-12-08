@@ -246,14 +246,14 @@ export const translations: Record<Language, TranslationSchema> = {
       phoneHref: 'tel:+919371459225',
     },
     seo: {
-      title: 'गावठी पेढा — साईनाथ चोथे | नेवरगाव ते संपूर्ण महाराष्ट्र',
+      title: 'Gavthi Pedha (गावठी पेढा) | नेवरगाव, गंगापूर',
       description:
-        'नेवरगाव (जि. छत्रपती संभाजीनगर) येथील साईनाथ चोथे यांचा शुद्ध देशी गाईच्या दुधापासून बनवलेला गावठी पेढा, ताजे पनीर, दाणेदार खवा आणि गावरान तूप संपूर्ण महाराष्ट्रात WhatsApp वर ऑर्डर करा.',
+        'नेवरगाव, ता. गंगापूर येथील अस्सल गावठी पेढा (Gavthi Pedha), मलई पनीर, खवा व गावरान तूप ऑर्डर करा. छत्रपती संभाजीनगर आणि महाराष्ट्रभर डिलिव्हरी. WhatsApp करा.',
       ogLocale: 'mr_IN',
-      areaServed: ['महाराष्ट्र', 'छत्रपती संभाजीनगर', 'पुणे', 'मुंबई', 'नाशिक'],
-      addressLocality: 'नेवरगाव, गंगापूर, छत्रपती संभाजीनगर',
+      areaServed: ['नेवरगाव', 'गंगापूर', 'छत्रपती संभाजीनगर', 'महाराष्ट्र', 'पुणे', 'मुंबई', 'नाशिक'],
+      addressLocality: 'नेवरगाव',
       addressRegion: 'महाराष्ट्र',
-      streetAddress: 'पोस्ट नेवरगाव, तालुका गंगापूर',
+      streetAddress: 'पोस्ट नेवरगाव, तालुका गंगापूर, जिल्हा छत्रपती संभाजीनगर',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -270,7 +270,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       headline: 'अस्सल चव — गोदावरी उद्योग समूह',
-      subheading: 'देशी गाईच्या दुधापासून दररोज ताजा — संपूर्ण महाराष्ट्रात पोहोच.',
+      subheading: 'नेवरगाव, ता. गंगापूर येथे तयार केलेला अस्सल गावठी पेढा व शुद्ध दुग्धपदार्थ — महाराष्ट्रभर डिलिव्हरी.',
       primaryCta: 'आता ऑर्डर करा',
       secondaryCta: 'उत्पादने पहा',
       whatsappPrefill:
@@ -668,14 +668,14 @@ export const translations: Record<Language, TranslationSchema> = {
       phoneHref: 'tel:+919371459225',
     },
     seo: {
-      title: 'Gavthi Pedha — Sainath Chothe | Nevargaon to All Maharashtra',
+      title: 'Gavthi Pedha in Nevargaon, Gangapur | Chhatrapati Sambhajinagar',
       description:
-        'Order authentic Nevargaon Gavthi Pedha, Fresh Paneer, Danedar Khawa, and Pure Cow Ghee by Sainath Chothe across all Maharashtra directly on WhatsApp.',
+        'Order authentic Gavthi Pedha, Malai Paneer, Khava and cow ghee from Nevargaon, Gangapur, Chhatrapati Sambhajinagar. WhatsApp orders with delivery across Maharashtra.',
       ogLocale: 'en_IN',
-      areaServed: ['Maharashtra', 'Chhatrapati Sambhajinagar', 'Pune', 'Mumbai', 'Nashik'],
-      addressLocality: 'Nevargaon, Gangapur, Chhatrapati Sambhajinagar',
+      areaServed: ['Nevargaon', 'Gangapur', 'Chhatrapati Sambhajinagar', 'Maharashtra', 'Pune', 'Mumbai', 'Nashik'],
+      addressLocality: 'Nevargaon',
       addressRegion: 'Maharashtra',
-      streetAddress: 'Post Nevargaon, Taluka Gangapur',
+      streetAddress: 'Post Nevargaon, Taluka Gangapur, District Chhatrapati Sambhajinagar',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -692,7 +692,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       headline: 'Authentic Taste — Godavari Udyog Samuh',
-      subheading: 'Fresh daily batch from pure desi cow milk — delivered across Maharashtra.',
+      subheading: 'Authentic Gavthi Pedha and pure dairy products made in Nevargaon, Gangapur — delivered across Maharashtra.',
       primaryCta: 'Order Now',
       secondaryCta: 'View Products',
       whatsappPrefill:
