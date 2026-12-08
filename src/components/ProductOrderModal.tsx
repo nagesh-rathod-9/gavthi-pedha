@@ -28,7 +28,7 @@ export function ProductOrderModal({
   onClose,
 }: ProductOrderModalProps) {
   const [selectedId, setSelectedId] = useState(initialProduct?.id ?? products[0]?.id ?? '');
-  const [weightKg, setWeightKg] = useState<string>('1');
+  const [weightKg, setWeightKg] = useState<string>('0.5');
   const [sweetness, setSweetness] = useState(modalText.sweetnessOptions[0].value);
   const [packing, setPacking] = useState(modalText.packingOptions[0].value);
   const [name, setName] = useState('');
@@ -40,7 +40,7 @@ export function ProductOrderModal({
   useEffect(() => {
     if (isOpen && initialProduct) {
       setSelectedId(initialProduct.id);
-      setWeightKg('1');
+      setWeightKg('0.5');
       setErrors({});
       setReadyUrl(null);
     }

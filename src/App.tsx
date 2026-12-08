@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
+  Instagram,
   MapPin,
   MessageCircle,
   MoreVertical,
@@ -49,7 +50,6 @@ export default function App() {
   const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('products');
-  const [storeImgFailed, setStoreImgFailed] = useState(false);
   const [showMobileBar, setShowMobileBar] = useState(false);
   const [orderModalProduct, setOrderModalProduct] = useState<ProductTranslation | null>(null);
 
@@ -90,7 +90,7 @@ export default function App() {
         alternateName: lang === 'mr' ? 'Gavthi Pedha' : 'गावठी पेढा',
         founder: t.brand.ownerName,
         description: t.seo.description,
-        telephone: '+91-97660-86180',
+        telephone: t.brand.phoneDisplay,
         address: {
           '@type': 'PostalAddress',
           streetAddress: t.seo.streetAddress,
@@ -358,8 +358,13 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Left: Authoritative Editorial Copy & Dual Action Row */}
               <div className="lg:col-span-6 space-y-4">
-                <div className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#8B5A2B]">
-                  <span className="w-6 h-[2px] bg-[#E8A317] shrink-0" aria-hidden="true" />
+                <div className="inline-flex max-w-full items-start sm:items-center gap-2 rounded-full border border-[#E8A317]/55 bg-[#FBF0D9] px-3 py-2 text-[13px] sm:text-[14px] font-semibold leading-snug text-[#7A2E1D] shadow-sm">
+                  <MapPin
+                    size={16}
+                    strokeWidth={2}
+                    className="mt-0.5 sm:mt-0 shrink-0 text-[#8B5A2B]"
+                    aria-hidden="true"
+                  />
                   <span>{t.brand.locationShort}</span>
                 </div>
 
@@ -748,22 +753,28 @@ export default function App() {
                 </div>
               </Card>
 
-              <div className="group p-2 bg-[#FFFDF9] rounded-[2px] border border-[#E5D4B3] shadow-[0_4px_14px_rgba(122,46,29,0.06)] flex h-full">
-                <div className="w-full h-full rounded-[2px] overflow-hidden bg-[#FFF6E5]">
-                  {!storeImgFailed ? (
-                    <img
-                      src="/src/assets/images/real_pedha_batch_tray_1796210044212.jpg"
-                      alt={t.contact.storeImageAlt}
-                      referrerPolicy="no-referrer"
-                      onError={() => setStoreImgFailed(true)}
-                      className="w-full aspect-[4/3] lg:h-full lg:max-h-[320px] object-cover block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="w-full h-full min-h-[240px] flex items-center justify-center p-6 text-center text-[16px] font-semibold text-[#7A2E1D]">
-                      {t.brand.name}
-                    </div>
-                  )}
-                </div>
+              <div className="p-2 bg-[#FFFDF9] rounded-[2px] border border-[#E5D4B3] shadow-[0_4px_14px_rgba(122,46,29,0.06)] flex h-full flex-col gap-2">
+                <iframe
+                  title={t.contact.mapTitle}
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1225.2852647970085!2d74.89622736673844!3d19.688631862256685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdc7e1f43abb379%3A0xb4486dfd2e58b41a!2sNevargaon%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1796700075813!5m2!1sen!2sin"
+                  width="600"
+                  height="450"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="block w-full aspect-[4/3] rounded-[2px]"
+                />
+                <Button
+                  variant="secondary"
+                  href="https://www.google.com/maps/dir/?api=1&destination=19.688631862256685%2C74.89622736673844"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  leftIcon={<MapPin size={17} strokeWidth={1.75} aria-hidden="true" />}
+                  fullWidth
+                >
+                  {t.contact.navigateLabel}
+                </Button>
               </div>
             </div>
           </div>
@@ -860,9 +871,19 @@ export default function App() {
             </div>
           </nav>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[14px] text-[#FFF6E5]/80">
+          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-2 items-center text-[13px] text-[#FFF6E5]/75">
             <div>{t.footer.copyright}</div>
-            <div>{t.footer.cities}</div>
+            <div className="sm:text-right lg:text-center">{t.footer.cities}</div>
+            <a
+              href="https://www.instagram.com/nagesh_rathod_9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#E8A317] bg-[#E8A317] px-3 py-1.5 font-semibold text-[#2D1B10] shadow-sm transition-colors hover:bg-[#F3C95D] hover:border-[#F3C95D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317] sm:col-span-2 sm:justify-self-end lg:col-span-1"
+            >
+              <span>{t.footer.designedBy}</span>
+              <span className="font-bold">Nagesh Rathod</span>
+              <Instagram size={14} strokeWidth={1.75} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </footer>

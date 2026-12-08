@@ -208,6 +208,8 @@ export interface TranslationSchema {
     ownerLabel: string;
     addressLabel: string;
     addressValue: string;
+    mapTitle: string;
+    navigateLabel: string;
     hoursLabel: string;
     hoursValue: string;
     phoneLabel: string;
@@ -216,13 +218,13 @@ export interface TranslationSchema {
     whatsappButton: string;
     callButton: string;
     whatsappPrefill: string;
-    storeImageAlt: string;
   };
   footer: {
     tagline: string;
     copyright: string;
     cities: string;
     whatsappLabel: string;
+    designedBy: string;
   };
   mobileBar: {
     orderWhatsapp: string;
@@ -237,11 +239,11 @@ export const translations: Record<Language, TranslationSchema> = {
       name: 'गावठी पेढा',
       ownerName: 'साईनाथ चोथे',
       ownerLabel: 'संचालक',
-      locationShort: 'नेवरगाव · संपूर्ण महाराष्ट्र',
+      locationShort: 'नेवरगाव, ता. गंगापूर · महाराष्ट्रभर डिलिव्हरी',
       logoAlt: 'गावठी पेढा — नेवरगाव, छत्रपती संभाजीनगर',
-      whatsappNumber: '919766086180',
-      phoneDisplay: '+91 97660 86180',
-      phoneHref: 'tel:+919766086180',
+      whatsappNumber: '919371459225',
+      phoneDisplay: '+91 93714 59225',
+      phoneHref: 'tel:+919371459225',
     },
     seo: {
       title: 'गावठी पेढा — साईनाथ चोथे | नेवरगाव ते संपूर्ण महाराष्ट्र',
@@ -249,9 +251,9 @@ export const translations: Record<Language, TranslationSchema> = {
         'नेवरगाव (जि. छत्रपती संभाजीनगर) येथील साईनाथ चोथे यांचा शुद्ध देशी गाईच्या दुधापासून बनवलेला गावठी पेढा, ताजे पनीर, दाणेदार खवा आणि गावरान तूप संपूर्ण महाराष्ट्रात WhatsApp वर ऑर्डर करा.',
       ogLocale: 'mr_IN',
       areaServed: ['महाराष्ट्र', 'छत्रपती संभाजीनगर', 'पुणे', 'मुंबई', 'नाशिक'],
-      addressLocality: 'नेवरगाव, छत्रपती संभाजीनगर',
+      addressLocality: 'नेवरगाव, गंगापूर, छत्रपती संभाजीनगर',
       addressRegion: 'महाराष्ट्र',
-      streetAddress: 'मुख्य रस्ता, नेवरगाव',
+      streetAddress: 'पोस्ट नेवरगाव, तालुका गंगापूर',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -267,7 +269,7 @@ export const translations: Record<Language, TranslationSchema> = {
       primaryNavLabel: 'मुख्य नेव्हिगेशन',
     },
     hero: {
-      headline: 'अस्सल गावठी पेढा',
+      headline: 'अस्सल चव — गोदावरी उद्योग समूह',
       subheading: 'देशी गाईच्या दुधापासून दररोज ताजा — संपूर्ण महाराष्ट्रात पोहोच.',
       primaryCta: 'आता ऑर्डर करा',
       secondaryCta: 'उत्पादने पहा',
@@ -311,9 +313,9 @@ export const translations: Record<Language, TranslationSchema> = {
           id: 'gavthi-pedha',
           category: 'sweet',
           name: 'गावठी पेढा',
-          pricePerKg: 480,
-          rateLabel: '₹४८० / किलो',
-          unitSuffix: 'किलो',
+          pricePerKg: 800,
+          rateLabel: '₹४०० / ५०० ग्रॅम',
+          unitSuffix: '५०० ग्रॅम',
           ctaLabel: 'आता ऑर्डर करा',
           images: [
             {
@@ -337,10 +339,10 @@ export const translations: Record<Language, TranslationSchema> = {
         {
           id: 'fresh-paneer',
           category: 'paneer',
-          name: 'ताजे पनीर',
-          pricePerKg: 420,
-          rateLabel: '₹४२० / किलो',
-          unitSuffix: 'किलो',
+          name: 'मलई पनीर',
+          pricePerKg: 500,
+          rateLabel: '₹२५० / ५०० ग्रॅम',
+          unitSuffix: '५०० ग्रॅम',
           ctaLabel: 'आता ऑर्डर करा',
           images: [
             {
@@ -365,9 +367,9 @@ export const translations: Record<Language, TranslationSchema> = {
           id: 'danedar-khawa',
           category: 'khawa',
           name: 'दाणेदार खवा',
-          pricePerKg: 440,
-          rateLabel: '₹४४० / किलो',
-          unitSuffix: 'किलो',
+          pricePerKg: 600,
+          rateLabel: '₹३०० / ५०० ग्रॅम',
+          unitSuffix: '५०० ग्रॅम',
           ctaLabel: 'आता ऑर्डर करा',
           images: [
             {
@@ -392,9 +394,9 @@ export const translations: Record<Language, TranslationSchema> = {
           id: 'pure-cow-ghee',
           category: 'ghee',
           name: 'शुद्ध गावरान तूप',
-          pricePerKg: 1400,
-          rateLabel: '₹१,४०० / किलो',
-          unitSuffix: 'किलो',
+          pricePerKg: 2000,
+          rateLabel: '₹१,००० / ५०० ग्रॅम',
+          unitSuffix: '५०० ग्रॅम',
           ctaLabel: 'आता ऑर्डर करा',
           images: [
             {
@@ -421,7 +423,7 @@ export const translations: Record<Language, TranslationSchema> = {
       title: 'ऑर्डर तपशील भरा',
       closeLabel: 'ऑर्डर फॉर्म बंद करा',
       productLabel: 'निवडलेला पदार्थ',
-      rateLabel: 'दर',
+      rateLabel: '५०० ग्रॅमचा दर',
       weightLabel: 'किती किलो हवे? (वजन निवडा)',
       customKgLabel: 'किंवा स्वतः किलो लिहा',
       customKgPlaceholder: 'उदा. 1.5',
@@ -556,7 +558,6 @@ export const translations: Record<Language, TranslationSchema> = {
         quantityLabel: 'प्रमाण',
         quantities: [
           { value: '५०० ग्रॅम', label: '५०० ग्रॅम' },
-          { value: '१ किलो', label: '१ किलो' },
           { value: '२ किलो', label: '२ किलो' },
           { value: '५ किलो', label: '५ किलो' },
           { value: '१० किलो', label: '१० किलो' },
@@ -577,7 +578,7 @@ export const translations: Record<Language, TranslationSchema> = {
           'WhatsApp न उघडल्यास खालील बटनावर क्लिक करून संदेश पाठवा.',
         openWhatsappButton: 'WhatsApp मध्ये उघडा',
         whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
-          `नमस्कार साईनाथ चोथे जी, मला मोठ्या/समारंभ ऑर्डरबद्दल चौकशी करायची आहे:\n• नाव: ${name}\n• मोबाईल: ${mobile}\n• पदार्थ: ${product}\n• प्रमाण: ${quantity}\n• शहर व तारीख: ${delivery}${notes ? `\n• विशेष सूचना: ${notes}` : ''}\nकृपया ऑर्डरबद्दल कळवा.`,
+          `नमस्कार साईनाथ चोथे, मला मोठ्या/समारंभ ऑर्डरबद्दल चौकशी करायची आहे:\n• नाव: ${name}\n• मोबाईल: ${mobile}\n• पदार्थ: ${product}\n• प्रमाण: ${quantity}\n• शहर व तारीख: ${delivery}${notes ? `\n• विशेष सूचना: ${notes}` : ''}\nकृपया ऑर्डरबद्दल कळवा.`,
       },
     },
     reviews: {
@@ -630,7 +631,9 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle: 'ताज्या ऑर्डर किंवा नेवरगाव केंद्राशी WhatsApp वर संपर्क करा.',
       ownerLabel: 'संचालक',
       addressLabel: 'मुख्य केंद्र पत्ता',
-      addressValue: 'मुख्य रस्ता, नेवरगाव, जि. छत्रपती संभाजीनगर, महाराष्ट्र ४३१११०',
+      addressValue: 'पोस्ट नेवरगाव, तालुका गंगापूर, जिल्हा छत्रपती संभाजीनगर, महाराष्ट्र ४३१११०',
+      mapTitle: 'नेवरगाव, गंगापूर येथील गावठी पेढा नकाशा',
+      navigateLabel: 'Google Maps मध्ये दिशा पहा',
       hoursLabel: 'वेळ',
       hoursValue: 'सकाळी ७:०० ते रात्री ९:३०',
       phoneLabel: 'फोन नंबर',
@@ -639,13 +642,13 @@ export const translations: Record<Language, TranslationSchema> = {
       whatsappButton: 'आता ऑर्डर करा',
       callButton: 'थेट कॉल करा',
       whatsappPrefill: 'नमस्कार साईनाथ चोथे जी, मला गावठी पेढा मधून ऑर्डर द्यायची आहे.',
-      storeImageAlt: 'पितळी दिव्यासह पारंपरिक थाळीतील ताजे गावठी पेढे',
     },
     footer: {
-      tagline: 'नेवरगाव, छत्रपती संभाजीनगर येथून संपूर्ण महाराष्ट्रात शुद्ध गावठी पेढा, पनीर, खवा व गावरान तूप.',
+      tagline: '',
       copyright: '© 2026 Gavthi Pedha — Sainath Chothe. All rights reserved.',
-      cities: 'नेवरगाव, छत्रपती संभाजीनगर · संपूर्ण महाराष्ट्र',
+      cities: '',
       whatsappLabel: 'WhatsApp वर संपर्क करा',
+      designedBy: 'Designed By :',
     },
     mobileBar: {
       orderWhatsapp: 'आता ऑर्डर करा',
@@ -658,11 +661,11 @@ export const translations: Record<Language, TranslationSchema> = {
       name: 'Gavthi Pedha',
       ownerName: 'Sainath Chothe',
       ownerLabel: 'Owner',
-      locationShort: 'Nevargaon · All Maharashtra',
+      locationShort: 'Nevargaon, Gangapur · Delivery across Maharashtra',
       logoAlt: 'Gavthi Pedha — Nevargaon, Chhatrapati Sambhajinagar',
-      whatsappNumber: '919766086180',
-      phoneDisplay: '+91 97660 86180',
-      phoneHref: 'tel:+919766086180',
+      whatsappNumber: '919371459225',
+      phoneDisplay: '+91 93714 59225',
+      phoneHref: 'tel:+919371459225',
     },
     seo: {
       title: 'Gavthi Pedha — Sainath Chothe | Nevargaon to All Maharashtra',
@@ -670,9 +673,9 @@ export const translations: Record<Language, TranslationSchema> = {
         'Order authentic Nevargaon Gavthi Pedha, Fresh Paneer, Danedar Khawa, and Pure Cow Ghee by Sainath Chothe across all Maharashtra directly on WhatsApp.',
       ogLocale: 'en_IN',
       areaServed: ['Maharashtra', 'Chhatrapati Sambhajinagar', 'Pune', 'Mumbai', 'Nashik'],
-      addressLocality: 'Nevargaon, Chhatrapati Sambhajinagar',
+      addressLocality: 'Nevargaon, Gangapur, Chhatrapati Sambhajinagar',
       addressRegion: 'Maharashtra',
-      streetAddress: 'Main Road, Nevargaon',
+      streetAddress: 'Post Nevargaon, Taluka Gangapur',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -688,7 +691,7 @@ export const translations: Record<Language, TranslationSchema> = {
       primaryNavLabel: 'Primary navigation',
     },
     hero: {
-      headline: 'Authentic Gavthi Pedha',
+      headline: 'Authentic Taste — Godavari Udyog Samuh',
       subheading: 'Fresh daily batch from pure desi cow milk — delivered across Maharashtra.',
       primaryCta: 'Order Now',
       secondaryCta: 'View Products',
@@ -732,9 +735,9 @@ export const translations: Record<Language, TranslationSchema> = {
           id: 'gavthi-pedha',
           category: 'sweet',
           name: 'Gavthi Pedha',
-          pricePerKg: 480,
-          rateLabel: '₹480 / kg',
-          unitSuffix: 'kg',
+          pricePerKg: 800,
+          rateLabel: '₹400 / 500g',
+          unitSuffix: '500g',
           ctaLabel: 'Order Now',
           images: [
             {
@@ -758,10 +761,10 @@ export const translations: Record<Language, TranslationSchema> = {
         {
           id: 'fresh-paneer',
           category: 'paneer',
-          name: 'Fresh Paneer',
-          pricePerKg: 420,
-          rateLabel: '₹420 / kg',
-          unitSuffix: 'kg',
+          name: 'Malai Paneer',
+          pricePerKg: 500,
+          rateLabel: '₹250 / 500g',
+          unitSuffix: '500g',
           ctaLabel: 'Order Now',
           images: [
             {
@@ -785,10 +788,10 @@ export const translations: Record<Language, TranslationSchema> = {
         {
           id: 'danedar-khawa',
           category: 'khawa',
-          name: 'Danedar Khawa',
-          pricePerKg: 440,
-          rateLabel: '₹440 / kg',
-          unitSuffix: 'kg',
+          name: 'Khava',
+          pricePerKg: 600,
+          rateLabel: '₹300 / 500g',
+          unitSuffix: '500g',
           ctaLabel: 'Order Now',
           images: [
             {
@@ -813,9 +816,9 @@ export const translations: Record<Language, TranslationSchema> = {
           id: 'pure-cow-ghee',
           category: 'ghee',
           name: 'Pure Cow Ghee',
-          pricePerKg: 1400,
-          rateLabel: '₹1,400 / kg',
-          unitSuffix: 'kg',
+          pricePerKg: 2000,
+          rateLabel: '₹1,000 / 500g',
+          unitSuffix: '500g',
           ctaLabel: 'Order Now',
           images: [
             {
@@ -842,7 +845,7 @@ export const translations: Record<Language, TranslationSchema> = {
       title: 'Order Details',
       closeLabel: 'Close order dialog',
       productLabel: 'Selected Product',
-      rateLabel: 'Rate',
+      rateLabel: '500g Rate',
       weightLabel: 'Select Quantity (kg)',
       customKgLabel: 'Or enter custom kg',
       customKgPlaceholder: 'e.g. 1.5',
@@ -892,7 +895,7 @@ export const translations: Record<Language, TranslationSchema> = {
         mobile,
         address,
       }) =>
-        `Hello Sainath Chothe ji (Gavthi Pedha), I would like to place an order:\n• Product: ${productName} (${rateLabel})\n• Weight: ${weightKg} kg\n• Estimated Total: ₹${estimatedTotal}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\nPlease confirm availability.`,
+        `Hello Sainath Chothe (Gavthi Pedha), I would like to place an order:\n• Product: ${productName} (${rateLabel})\n• Weight: ${weightKg} kg\n• Estimated Total: ₹${estimatedTotal}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\nPlease confirm availability.`,
     },
     whyUs: {
       heading: 'Why Gavthi Pedha',
@@ -977,7 +980,6 @@ export const translations: Record<Language, TranslationSchema> = {
         quantityLabel: 'Quantity',
         quantities: [
           { value: '500g', label: '500g' },
-          { value: '1 kg', label: '1 kg' },
           { value: '2 kg', label: '2 kg' },
           { value: '5 kg', label: '5 kg' },
           { value: '10 kg', label: '10 kg' },
@@ -1051,7 +1053,9 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle: 'Connect on WhatsApp for daily orders across Maharashtra.',
       ownerLabel: 'Owner',
       addressLabel: 'Dairy Kitchen Address',
-      addressValue: 'Main Road, Nevargaon, Chhatrapati Sambhajinagar, Maharashtra 431110',
+      addressValue: 'Post Nevargaon, Taluka Gangapur, District Chhatrapati Sambhajinagar, Maharashtra 431110',
+      mapTitle: 'Gavthi Pedha map in Nevargaon, Gangapur',
+      navigateLabel: 'Get directions in Google Maps',
       hoursLabel: 'Hours',
       hoursValue: '7:00 AM to 9:30 PM Daily',
       phoneLabel: 'Phone',
@@ -1060,13 +1064,13 @@ export const translations: Record<Language, TranslationSchema> = {
       whatsappButton: 'Order Now',
       callButton: 'Call Now',
       whatsappPrefill: 'Hello Sainath Chothe ji, I would like to place an order with Gavthi Pedha.',
-      storeImageAlt: 'Platter of handcrafted golden Gavthi Pedha with brass diya',
     },
     footer: {
       tagline: 'Pure desi cow milk pedha, paneer, khawa & cow ghee crafted in Nevargaon and delivered across Maharashtra.',
       copyright: '© 2026 Gavthi Pedha — Sainath Chothe. All rights reserved.',
       cities: 'Nevargaon, Chhatrapati Sambhajinagar · All Maharashtra',
       whatsappLabel: 'Chat on WhatsApp',
+      designedBy: 'Designed by',
     },
     mobileBar: {
       orderWhatsapp: 'Order Now',
