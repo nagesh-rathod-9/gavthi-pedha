@@ -112,24 +112,35 @@ export interface TranslationSchema {
     mobilePlaceholder: string;
     addressLabel: string;
     addressPlaceholder: string;
+    getLocationButton: string;
+    retryLocationButton: string;
+    locatingMessage: string;
+    locationCapturedMessage: string;
     submitButton: string;
     validation: {
       nameRequired: string;
       mobileInvalid: string;
       addressRequired: string;
+      productsRequired: string;
+      locationRequired: string;
+      locationPermissionDenied: string;
+      locationPositionUnavailable: string;
+      locationTimeout: string;
+      locationUnsupported: string;
     };
     readyTitle: string;
     readyHint: string;
     openWhatsappButton: string;
     whatsappOrderTemplate: (data: {
-      productName: string;
-      weightGrams: number;
+      products: { productName: string; weightGrams: number; estimatedTotal: number }[];
       estimatedTotal: number;
       sweetness?: string;
       packing: string;
       customerName: string;
       mobile: string;
       address: string;
+      latitude: number;
+      longitude: number;
     }) => string;
   };
   whyUs: {
@@ -158,16 +169,31 @@ export interface TranslationSchema {
       mobilePlaceholder: string;
       productLabel: string;
       quantityLabel: string;
-      quantities: { value: string; label: string }[];
+      unitLabel: string;
+      units: { value: 'kg' | 'g' | 'piece' | 'litre'; label: string }[];
       deliveryLabel: string;
       deliveryPlaceholder: string;
+      addressLabel: string;
+      addressPlaceholder: string;
+      getLocationButton: string;
+      retryLocationButton: string;
+      locatingMessage: string;
+      locationCapturedMessage: string;
       notesLabel: string;
       notesPlaceholder: string;
       submitButton: string;
       validation: {
         nameRequired: string;
         mobileInvalid: string;
+        productsRequired: string;
+        addressRequired: string;
         deliveryRequired: string;
+        locationRequired: string;
+        locationPermissionDenied: string;
+        locationPositionUnavailable: string;
+        locationTimeout: string;
+        locationUnsupported: string;
+        productQuantityInvalid: string;
       };
       confirmationTitle: string;
       confirmationHint: string;
@@ -175,9 +201,11 @@ export interface TranslationSchema {
       whatsappTemplate: (data: {
         name: string;
         mobile: string;
-        product: string;
-        quantity: string;
+        products: { product: string; quantity: string; unit: string }[];
+        address: string;
         delivery: string;
+        latitude: number;
+        longitude: number;
         notes: string;
       }) => string;
     };
@@ -418,13 +446,15 @@ export const translations: Record<Language, TranslationSchema> = {
     orderModal: {
       title: 'ऑर्डर तपशील भरा',
       closeLabel: 'ऑर्डर फॉर्म बंद करा',
-      productLabel: 'निवडलेला पदार्थ',
+      productLabel: 'पदार्थ निवडा',
       rateLabel: '५०० ग्रॅमचा दर',
       weightLabel: 'पॅकचे वजन',
       weights: [
         { grams: 250, label: '२५० ग्रॅम' },
         { grams: 500, label: '५०० ग्रॅम' },
         { grams: 1000, label: '१००० ग्रॅम' },
+        { grams: 1500, label: '१.५ किलो' },
+        { grams: 2000, label: '२ किलो' },
       ],
       moreOptionsLabel: 'अतिरिक्त पर्याय (ऐच्छिक)',
       sweetnessLabel: 'साखरेचे प्रमाण',
@@ -444,26 +474,37 @@ export const translations: Record<Language, TranslationSchema> = {
       mobilePlaceholder: '१० अंकी मोबाईल नंबर',
       addressLabel: 'शहर / गाव व पत्ता',
       addressPlaceholder: 'उदा. पुणे / नाशिक / छ. संभाजीनगर',
+      getLocationButton: '📍 सध्याचे लोकेशन पाठवा',
+      retryLocationButton: 'पुन्हा प्रयत्न करा',
+      locatingMessage: 'लोकेशन मिळवत आहोत…',
+      locationCapturedMessage: 'सध्याचे लोकेशन ऑर्डरसह पाठवले जाईल ✓',
       submitButton: 'WhatsApp वर ऑर्डर पाठवा',
       validation: {
         nameRequired: 'कृपया किमान २ अक्षरांचे नाव लिहा.',
         mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
         addressRequired: 'कृपया तुमचे शहर, गाव किंवा पत्ता लिहा.',
+        productsRequired: 'कृपया किमान एक पदार्थ निवडा.',
+        locationRequired: 'ऑर्डर पाठवण्यापूर्वी सध्याचे लोकेशन मिळवा.',
+        locationPermissionDenied: 'लोकेशन परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या आणि पुन्हा प्रयत्न करा.',
+        locationPositionUnavailable: 'सध्याचे लोकेशन उपलब्ध नाही. लोकेशन सेवा सुरू करून पुन्हा प्रयत्न करा.',
+        locationTimeout: 'लोकेशन मिळवण्यास वेळ लागला. कृपया पुन्हा प्रयत्न करा.',
+        locationUnsupported: 'या ब्राउझरमध्ये लोकेशन सुविधा उपलब्ध नाही.',
       },
       readyTitle: 'ऑर्डर संदेश तयार आहे',
       readyHint: 'WhatsApp न उघडल्यास खालील बटनावर टॅप करा.',
       openWhatsappButton: 'WhatsApp मध्ये उघडा',
       whatsappOrderTemplate: ({
-        productName,
-        weightGrams,
+        products,
         estimatedTotal,
         sweetness,
         packing,
         customerName,
         mobile,
         address,
+        latitude,
+        longitude,
       }) =>
-        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n• पदार्थ: ${productName}\n• वजन: ${weightGrams.toLocaleString('mr-IN')} ग्रॅम\n• अंदाजे रक्कम: ₹${estimatedTotal.toLocaleString('mr-IN')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n• पत्ता: ${address}\n\nकृपया ऑर्डरची उपलब्धता व पुष्टी कळवा.`,
+        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('mr-IN')} ग्रॅम (₹${itemTotal.toLocaleString('mr-IN')})`).join('\n')}\n• अंदाजे एकूण रक्कम: ₹${estimatedTotal.toLocaleString('mr-IN')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n        • पत्ता: ${address}\n\n*लोकेशन*\nअक्षांश: ${latitude.toFixed(6)}, रेखांश: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
     },
     whyUs: {
       heading: 'गावठी पेढा का निवडावा',
@@ -546,29 +587,43 @@ export const translations: Record<Language, TranslationSchema> = {
         mobilePlaceholder: '१० अंकी मोबाईल नंबर',
         productLabel: 'पदार्थ निवडा',
         quantityLabel: 'प्रमाण',
-        quantities: [
-          { value: '५०० ग्रॅम', label: '५०० ग्रॅम' },
-          { value: '२ किलो', label: '२ किलो' },
-          { value: '५ किलो', label: '५ किलो' },
-          { value: '१० किलो', label: '१० किलो' },
-          { value: '२० किलो', label: '२० किलो' },
+        unitLabel: 'एकक',
+        units: [
+          { value: 'kg', label: 'किलो (kg)' },
+          { value: 'g', label: 'ग्रॅम (g)' },
+          { value: 'piece', label: 'नग' },
+          { value: 'litre', label: 'लिटर' },
         ],
         deliveryLabel: 'पोहोचवण्याचे शहर व तारीख',
         deliveryPlaceholder: 'उदा. पुणे / नाशिक / मुंबई — १५ डिसेंबर',
+        addressLabel: 'संपूर्ण डिलिव्हरी पत्ता',
+        addressPlaceholder: 'घर / इमारत, परिसर, गाव किंवा शहर',
+        getLocationButton: '📍 सध्याचे लोकेशन पाठवा',
+        retryLocationButton: 'पुन्हा प्रयत्न करा',
+        locatingMessage: 'लोकेशन मिळवत आहोत…',
+        locationCapturedMessage: 'सध्याचे लोकेशन ऑर्डरसह पाठवले जाईल ✓',
         notesLabel: 'विशेष सूचना (ऐच्छिक)',
         notesPlaceholder: 'उदा. कमी साखर हवी आहे किंवा गिफ्ट पॅकिंग करावे',
         submitButton: 'WhatsApp वर पाठवा',
         validation: {
           nameRequired: 'कृपया किमान २ अक्षरांचे पूर्ण नाव लिहा.',
           mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
+          productsRequired: 'कृपया किमान एक पदार्थ निवडा.',
+          addressRequired: 'कृपया संपूर्ण डिलिव्हरी पत्ता लिहा.',
           deliveryRequired: 'कृपया डिलिव्हरीचे शहर आणि तारीख लिहा.',
+          locationRequired: 'ऑर्डर पाठवण्यापूर्वी सध्याचे लोकेशन मिळवा.',
+          locationPermissionDenied: 'लोकेशन परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या आणि पुन्हा प्रयत्न करा.',
+          locationPositionUnavailable: 'सध्याचे लोकेशन उपलब्ध नाही. लोकेशन सेवा सुरू करून पुन्हा प्रयत्न करा.',
+          locationTimeout: 'लोकेशन मिळवण्यास वेळ लागला. कृपया पुन्हा प्रयत्न करा.',
+          locationUnsupported: 'या ब्राउझरमध्ये लोकेशन सुविधा उपलब्ध नाही.',
+          productQuantityInvalid: 'कृपया किमान १ आणि ०.५ च्या पटीत योग्य प्रमाण लिहा.',
         },
         confirmationTitle: 'तुमची ऑर्डर माहिती तयार आहे',
         confirmationHint:
           'WhatsApp न उघडल्यास खालील बटनावर क्लिक करून संदेश पाठवा.',
         openWhatsappButton: 'WhatsApp मध्ये उघडा',
-        whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
-          `नमस्कार साईनाथ चोथे, मला मोठ्या/समारंभ ऑर्डरबद्दल चौकशी करायची आहे:\n• नाव: ${name}\n• मोबाईल: ${mobile}\n• पदार्थ: ${product}\n• प्रमाण: ${quantity}\n• शहर व तारीख: ${delivery}${notes ? `\n• विशेष सूचना: ${notes}` : ''}\nकृपया ऑर्डरबद्दल कळवा.`,
+        whatsappTemplate: ({ name, mobile, products, address, delivery, latitude, longitude, notes }) =>
+          `📋 *New Order*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${mobile}\n🏠 *Address:* ${address}${delivery ? `\n• City & Date: ${delivery}` : ''}${notes ? `\n• Notes: ${notes}` : ''}\n\n🛒 *Products:*\n${products.map(({ product, quantity, unit }, index) => `${index + 1}. ${product} - ${quantity} ${unit}`).join('\n')}\n\n📍 *Location:*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
       },
     },
     reviews: {
@@ -834,13 +889,15 @@ export const translations: Record<Language, TranslationSchema> = {
     orderModal: {
       title: 'Order Details',
       closeLabel: 'Close order dialog',
-      productLabel: 'Selected Product',
+      productLabel: 'Select Products',
       rateLabel: '500g Rate',
       weightLabel: 'Pack size',
       weights: [
         { grams: 250, label: '250g' },
         { grams: 500, label: '500g' },
         { grams: 1000, label: '1000g' },
+        { grams: 1500, label: '1.5 kg' },
+        { grams: 2000, label: '2 kg' },
       ],
       moreOptionsLabel: 'Optional preferences',
       sweetnessLabel: 'Sweetness Preference',
@@ -860,26 +917,37 @@ export const translations: Record<Language, TranslationSchema> = {
       mobilePlaceholder: '10-digit mobile number',
       addressLabel: 'City / Delivery Address',
       addressPlaceholder: 'e.g. Pune / Nashik / Chh. Sambhajinagar',
+      getLocationButton: '📍 Send Current Location',
+      retryLocationButton: 'Retry',
+      locatingMessage: 'Getting location…',
+      locationCapturedMessage: 'Current location will be sent with your order ✓',
       submitButton: 'Order on WhatsApp',
       validation: {
         nameRequired: 'Please enter your name (at least 2 characters).',
         mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
         addressRequired: 'Please enter your city or delivery address.',
+        productsRequired: 'Please select at least one product.',
+        locationRequired: 'Get your current location before sending the order.',
+        locationPermissionDenied: 'Location permission was denied. Allow location access in your browser settings and try again.',
+        locationPositionUnavailable: 'Your position is unavailable. Turn on location services and try again.',
+        locationTimeout: 'Getting your location took too long. Please try again.',
+        locationUnsupported: 'Location is not supported by this browser.',
       },
       readyTitle: 'Order summary is ready',
       readyHint: 'Tap below if WhatsApp did not open automatically.',
       openWhatsappButton: 'Open WhatsApp',
       whatsappOrderTemplate: ({
-        productName,
-        weightGrams,
+        products,
         estimatedTotal,
         sweetness,
         packing,
         customerName,
         mobile,
         address,
+        latitude,
+        longitude,
       }) =>
-        `Hello,\nI would like to place the following order:\n\n*Order details*\n• Product: ${productName}\n• Weight: ${weightGrams.toLocaleString('en-IN')}g\n• Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\nPlease confirm availability and the order.`,
+        `Hello,\nI would like to place the following order:\n\n*Order details*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('en-IN')}g (₹${itemTotal.toLocaleString('en-IN')})`).join('\n')}\n• Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\n*Location*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
     },
     whyUs: {
       heading: 'Why Gavthi Pedha',
@@ -962,29 +1030,43 @@ export const translations: Record<Language, TranslationSchema> = {
         mobilePlaceholder: '10-digit mobile number',
         productLabel: 'Select Product',
         quantityLabel: 'Quantity',
-        quantities: [
-          { value: '500g', label: '500g' },
-          { value: '2 kg', label: '2 kg' },
-          { value: '5 kg', label: '5 kg' },
-          { value: '10 kg', label: '10 kg' },
-          { value: '20 kg', label: '20 kg' },
+        unitLabel: 'Unit',
+        units: [
+          { value: 'kg', label: 'kg' },
+          { value: 'g', label: 'g' },
+          { value: 'piece', label: 'piece' },
+          { value: 'litre', label: 'litre' },
         ],
         deliveryLabel: 'City & Delivery Date',
         deliveryPlaceholder: 'e.g. Pune / Nashik / Mumbai — 15 December',
+        addressLabel: 'Full Delivery Address',
+        addressPlaceholder: 'House / building, area, village or city',
+        getLocationButton: '📍 Send Current Location',
+        retryLocationButton: 'Retry',
+        locatingMessage: 'Getting your location…',
+        locationCapturedMessage: 'Current location will be sent with your order ✓',
         notesLabel: 'Notes (Optional)',
         notesPlaceholder: 'e.g. Need low-sugar pedha or festive gift boxes',
         submitButton: 'Send on WhatsApp',
         validation: {
           nameRequired: 'Please enter your full name (at least 2 characters).',
           mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
+          productsRequired: 'Please select at least one product.',
+          addressRequired: 'Please enter the full delivery address.',
           deliveryRequired: 'Please enter the delivery city and date.',
+          locationRequired: 'Get your current location before sending the order.',
+          locationPermissionDenied: 'Location permission was denied. Allow location access in your browser settings and try again.',
+          locationPositionUnavailable: 'Your position is unavailable. Turn on location services and try again.',
+          locationTimeout: 'Getting your location took too long. Please try again.',
+          locationUnsupported: 'Location is not supported by this browser.',
+          productQuantityInvalid: 'Enter a valid quantity of at least 1 in increments of 0.5.',
         },
         confirmationTitle: 'Your enquiry is ready',
         confirmationHint:
           'Tap the button below if WhatsApp did not open automatically.',
         openWhatsappButton: 'Open in WhatsApp',
-        whatsappTemplate: ({ name, mobile, product, quantity, delivery, notes }) =>
-          `Hello,\nI would like to enquire about a bulk/event order:\n• Name: ${name}\n• Mobile: ${mobile}\n• Product: ${product}\n• Quantity: ${quantity}\n• City & Date: ${delivery}${notes ? `\n• Notes: ${notes}` : ''}\nPlease confirm availability.`,
+        whatsappTemplate: ({ name, mobile, products, address, delivery, latitude, longitude, notes }) =>
+          `📋 *New Order*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${mobile}\n🏠 *Address:* ${address}${delivery ? `\n• City & Date: ${delivery}` : ''}${notes ? `\n• Notes: ${notes}` : ''}\n\n🛒 *Products:*\n${products.map(({ product, quantity, unit }, index) => `${index + 1}. ${product} - ${quantity} ${unit}`).join('\n')}\n\n📍 *Location:*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
       },
     },
     reviews: {
