@@ -504,7 +504,7 @@ export const translations: Record<Language, TranslationSchema> = {
         latitude,
         longitude,
       }) =>
-        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('mr-IN')} ग्रॅम (₹${itemTotal.toLocaleString('mr-IN')})`).join('\n')}\n• अंदाजे एकूण रक्कम: ₹${estimatedTotal.toLocaleString('mr-IN')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n        • पत्ता: ${address}\n\n*लोकेशन*\nअक्षांश: ${latitude.toFixed(6)}, रेखांश: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
+        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('mr-IN')} ग्रॅम (₹${itemTotal.toLocaleString('mr-IN')})`).join('\n')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*एकूण देय रक्कम*\n₹${estimatedTotal.toLocaleString('mr-IN')}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n        • Address: ${address}\n\n*लोकेशन*\nअक्षांश: ${latitude.toFixed(6)}, रेखांश: ${longitude.toFixed(6)}\n                \nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
     },
     whyUs: {
       heading: 'गावठी पेढा का निवडावा',
@@ -947,7 +947,7 @@ export const translations: Record<Language, TranslationSchema> = {
         latitude,
         longitude,
       }) =>
-        `Hello,\nI would like to place the following order:\n\n*Order details*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('en-IN')}g (₹${itemTotal.toLocaleString('en-IN')})`).join('\n')}\n• Estimated total: ₹${estimatedTotal.toLocaleString('en-IN')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\n*Location*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
+        `Hello,\nI would like to place the following order:\n\n*Order details*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('en-IN')}g (₹${itemTotal.toLocaleString('en-IN')})`).join('\n')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Total to Pay*\n₹${estimatedTotal.toLocaleString('en-IN')}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\n*Location*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
     },
     whyUs: {
       heading: 'Why Gavthi Pedha',

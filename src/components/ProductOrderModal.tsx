@@ -208,7 +208,7 @@ export function ProductOrderModal({
       address: cleanAddress,
       latitude: location.latitude,
       longitude: location.longitude,
-    });
+    }).replace(/^[ \t]+• Address:/m, '• Address:');
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     setReadyUrl(url);
