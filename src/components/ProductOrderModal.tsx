@@ -54,9 +54,9 @@ export function ProductOrderModal({
 
   useEffect(() => {
     if (isOpen) {
-      const defaultWeight = modalText.weights.find((weight) => weight.grams === 500)?.grams
+      const defaultWeight = modalText.weights.find((weight) => weight.grams === 1000)?.grams
         ?? modalText.weights[0]?.grams
-        ?? 500;
+        ?? 1000;
       setSelectedProductIds(initialProduct ? [initialProduct.id] : []);
       setWeights(
         Object.fromEntries(products.map((product) => [product.id, String(defaultWeight)]))
@@ -88,7 +88,7 @@ export function ProductOrderModal({
   const selectedProductOrders: ProductOrderLine[] = products
     .filter((product) => selectedProductIds.includes(product.id))
     .map((product) => {
-      const weightGrams = Number(weights[product.id] ?? 500);
+      const weightGrams = Number(weights[product.id] ?? 1000);
       return {
         product,
         weightGrams,
@@ -106,9 +106,9 @@ export function ProductOrderModal({
 
   function handleProductToggle(productId: string, isSelected: boolean) {
     const defaultWeight = String(
-      modalText.weights.find((weight) => weight.grams === 500)?.grams ??
+      modalText.weights.find((weight) => weight.grams === 1000)?.grams ??
         modalText.weights[0]?.grams ??
-        500
+        1000
     );
     if (isSelected) {
       setSelectedProductIds((current) => [...current, productId]);

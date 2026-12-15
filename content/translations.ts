@@ -89,6 +89,7 @@ export interface TranslationSchema {
     heading: string;
     subtitle: string;
     pureBadge: string;
+    rateUnitLabel: string;
     prevPhotoLabel: string;
     nextPhotoLabel: string;
     items: ProductTranslation[];
@@ -330,6 +331,7 @@ export const translations: Record<Language, TranslationSchema> = {
       heading: 'ताजी उत्पादने व दर',
       subtitle: 'दररोज सकाळी ताज्या बॅचमध्ये तयार केलेले शुद्ध पदार्थ.',
       pureBadge: 'ताजे व शुद्ध',
+      rateUnitLabel: 'प्रति किलो',
       prevPhotoLabel: 'मागील फोटो',
       nextPhotoLabel: 'पुढील फोटो',
       items: [
@@ -339,7 +341,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'गावठी पेढा',
           pricePerKg: 800,
           rateLabel: '₹४०० / ५०० ग्रॅम',
-          rateAmountLabel: '₹४००',
+          rateAmountLabel: '₹८००',
           ctaLabel: 'ऑर्डर करा',
           images: [
             {
@@ -366,7 +368,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'मलई पनीर',
           pricePerKg: 500,
           rateLabel: '₹२५० / ५०० ग्रॅम',
-          rateAmountLabel: '₹२५०',
+          rateAmountLabel: '₹५००',
           ctaLabel: 'ऑर्डर करा',
           images: [
             {
@@ -393,7 +395,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'दाणेदार खवा',
           pricePerKg: 600,
           rateLabel: '₹३०० / ५०० ग्रॅम',
-          rateAmountLabel: '₹३००',
+          rateAmountLabel: '₹६००',
           ctaLabel: 'ऑर्डर करा',
           images: [
             {
@@ -420,7 +422,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'शुद्ध गावरान तूप',
           pricePerKg: 2000,
           rateLabel: '₹१,००० / ५०० ग्रॅम',
-          rateAmountLabel: '₹१,०००',
+          rateAmountLabel: '₹२,०००',
           ctaLabel: 'ऑर्डर करा',
           images: [
             {
@@ -773,6 +775,7 @@ export const translations: Record<Language, TranslationSchema> = {
       heading: 'Fresh Products & Daily Rates',
       subtitle: 'Pure village dairy essentials crafted fresh every morning.',
       pureBadge: 'Pure & Fresh',
+      rateUnitLabel: 'per kg',
       prevPhotoLabel: 'Previous photo',
       nextPhotoLabel: 'Next photo',
       items: [
@@ -782,7 +785,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Gavthi Pedha',
           pricePerKg: 800,
           rateLabel: '₹400 / 500g',
-          rateAmountLabel: '₹400',
+          rateAmountLabel: '₹800',
           ctaLabel: 'Order',
           images: [
             {
@@ -809,7 +812,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Malai Paneer',
           pricePerKg: 500,
           rateLabel: '₹250 / 500g',
-          rateAmountLabel: '₹250',
+          rateAmountLabel: '₹500',
           ctaLabel: 'Order',
           images: [
             {
@@ -836,7 +839,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Khava',
           pricePerKg: 600,
           rateLabel: '₹300 / 500g',
-          rateAmountLabel: '₹300',
+          rateAmountLabel: '₹600',
           ctaLabel: 'Order',
           images: [
             {
@@ -863,7 +866,7 @@ export const translations: Record<Language, TranslationSchema> = {
           name: 'Pure Cow Ghee',
           pricePerKg: 2000,
           rateLabel: '₹1,000 / 500g',
-          rateAmountLabel: '₹1,000',
+          rateAmountLabel: '₹2,000',
           ctaLabel: 'Order',
           images: [
             {

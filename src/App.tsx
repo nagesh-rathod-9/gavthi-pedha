@@ -491,6 +491,7 @@ export default function App() {
                   key={product.id}
                   product={product}
                   pureBadge={t.products.pureBadge}
+                  rateUnitLabel={t.products.rateUnitLabel}
                   prevPhotoLabel={t.products.prevPhotoLabel}
                   nextPhotoLabel={t.products.nextPhotoLabel}
                   onOrderClick={(selected) => setOrderModalProduct(selected)}

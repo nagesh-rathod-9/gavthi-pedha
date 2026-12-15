@@ -7,6 +7,7 @@ import { Button } from './Button';
 export interface ProductCardProps {
   product: ProductTranslation;
   pureBadge: string;
+  rateUnitLabel: string;
   prevPhotoLabel: string;
   nextPhotoLabel: string;
   onOrderClick: (product: ProductTranslation) => void;
@@ -15,6 +16,7 @@ export interface ProductCardProps {
 export function ProductCard({
   product,
   pureBadge,
+  rateUnitLabel,
   prevPhotoLabel,
   nextPhotoLabel,
   onOrderClick,
@@ -132,10 +134,13 @@ export function ProductCard({
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5D4B3]">
-          <div className="flex min-w-0 items-baseline gap-2">
+          <div className="flex min-w-0 items-baseline gap-1.5">
             <div className="text-[24px] font-bold leading-none text-[#A51D2D] tabular-nums whitespace-nowrap">
               {product.rateAmountLabel}
             </div>
+            <span className="text-[12px] font-semibold text-[#6E4F33] whitespace-nowrap">
+              {rateUnitLabel}
+            </span>
           </div>
           <Button
             variant="primary"
