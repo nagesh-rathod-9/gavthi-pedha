@@ -36,6 +36,19 @@
   --card-shadow-hover: 0 10px 24px rgba(122, 46, 29, 0.12);
 }
 
+.header-gradient {
+  background: linear-gradient(
+    to left,
+    #5C2012 0%,
+    #7A2E1D 12%,
+    #8B482E 25%,
+    #A66D42 35%,
+    #C79A62 43%,
+    #dfbd72 50%,
+    #e8bc5f 100%
+  );
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -176,6 +189,30 @@
   animation: studioPan 11s ease-in-out infinite;
 }
 
+@keyframes trustPointsScroll {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.trust-points-track {
+  display: flex;
+  width: max-content;
+  animation: trustPointsScroll 8s linear infinite;
+}
+
+.trust-points-track:hover {
+  animation-play-state: paused;
+}
+
+.trust-points-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -190,8 +227,19 @@
   .animate-bird-glide,
   .animate-sun-pulse,
   .animate-cow-breath,
-  .animate-studio-pan {
+  .animate-studio-pan,
+  .trust-points-track {
     animation: none;
+  }
+  .trust-points-track {
+    display: block;
+    width: 100%;
+  }
+  .trust-points-group {
+    flex-wrap: wrap;
+  }
+  .trust-points-group[aria-hidden="true"] {
+    display: none;
   }
 }
 

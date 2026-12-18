@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { ProductTranslation, TranslationSchema } from '../../content/translations';
+import { lookupPostalAddress, type PostalLookupStatus } from '../postal-code';
 import { Card } from './Card';
 import { Button } from './Button';
 
@@ -15,6 +16,10 @@ interface FormErrors {
   products?: string;
   productQuantities?: Record<string, string>;
   address?: string;
+  pincode?: string;
+  city?: string;
+  district?: string;
+  state?: string;
   delivery?: string;
   location?: string;
 }
@@ -33,6 +38,11 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
   const [quantities, setQuantities] = useState<Record<string, string>>({});
   const [units, setUnits] = useState<Record<string, ProductUnit>>({});
   const [address, setAddress] = useState('');
+  const [pincode, setPincode] = useState('');
+  const [city, setCity] = useState('');
+  const [district, setDistrict] = useState('');
+  const [state, setState] = useState('');
+  const [postalLookupStatus, setPostalLookupStatus] = useState<PostalLookupStatus>('idle');
   const [delivery, setDelivery] = useState('');
   const [notes, setNotes] = useState('');
   const [location, setLocation] = useState<CurrentLocation | null>(null);
@@ -40,6 +50,53 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
   const [canRetryLocation, setCanRetryLocation] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [readyWhatsappUrl, setReadyWhatsappUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!/^\d{6}$/.test(pincode)) return;
+
+    setPostalLookupStatus('loading');
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        const postalAddress = await lookupPostalAddress(pincode, controller.signal);
+        if (!postalAddress) {
+          setPostalLookupStatus('not-found');
+          return;
+        }
+
+        setCity(postalAddress.city);
+        setDistrict(postalAddress.district);
+        setState(postalAddress.state);
+        setPostalLookupStatus('success');
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error('Failed to look up PIN code', error);
+        setPostalLookupStatus('error');
+      }
+    }, 350);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
+  }, [pincode]);
+
+  function handlePincodeChange(value: string) {
+    const nextPincode = value.replace(/\D/g, '').slice(0, 6);
+    setPincode(nextPincode);
+    setCity('');
+    setDistrict('');
+    setState('');
+    setPostalLookupStatus(nextPincode.length === 6 ? 'loading' : 'idle');
+    setErrors((current) => ({
+      ...current,
+      pincode: undefined,
+      city: undefined,
+      district: undefined,
+      state: undefined,
+    }));
+    setReadyWhatsappUrl(null);
+  }
 
   function handleGetLocation() {
     setLocation(null);
@@ -146,6 +203,9 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
     const cleanName = name.trim();
     const cleanMobile = mobile.replace(/\D/g, '');
     const cleanAddress = address.trim();
+    const cleanCity = city.trim();
+    const cleanDistrict = district.trim();
+    const cleanState = state.trim();
     const cleanDelivery = delivery.trim();
 
     const nextErrors: FormErrors = {};
@@ -177,6 +237,21 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
     if (cleanAddress.length < 3) {
       nextErrors.address = formText.validation.addressRequired;
     }
+    if (!/^\d{6}$/.test(pincode)) {
+      nextErrors.pincode = formText.validation.pincodeInvalid;
+    }
+    if (cleanCity.length < 2) {
+      nextErrors.city = formText.validation.cityRequired;
+    }
+    if (cleanDistrict.length < 2) {
+      nextErrors.district = formText.validation.districtRequired;
+    }
+    if (cleanState.length < 2) {
+      nextErrors.state = formText.validation.stateRequired;
+    }
+    if (postalLookupStatus === 'loading') {
+      nextErrors.pincode = formText.validation.pincodeLookupPending;
+    }
     if (cleanDelivery.length < 3) {
       nextErrors.delivery = formText.validation.deliveryRequired;
     }
@@ -204,7 +279,7 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
       name: cleanName,
       mobile: cleanMobile,
       products: selectedProducts,
-      address: cleanAddress,
+      address: `${cleanAddress}, ${cleanCity}, ${cleanDistrict}, ${cleanState} - ${pincode}`,
       delivery: cleanDelivery,
       latitude: location.latitude,
       longitude: location.longitude,
@@ -396,31 +471,164 @@ export function OrderForm({ formText, products, whatsappNumber }: OrderFormProps
           )}
         </fieldset>
 
-        <div>
-          <label
-            htmlFor="bulk-address"
-            className="block text-[15px] font-medium text-[#2D1B10] mb-1.5"
-          >
-            {formText.addressLabel}
-          </label>
-          <input
-            id="bulk-address"
-            name="address"
-            type="text"
-            autoComplete="street-address"
-            required
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-            placeholder={formText.addressPlaceholder}
-            aria-invalid={Boolean(errors.address)}
-            aria-describedby={errors.address ? 'bulk-address-error' : undefined}
-            className={inputBase}
-          />
-          {errors.address && (
-            <p id="bulk-address-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
-              {errors.address}
-            </p>
-          )}
+        <div className="space-y-3">
+          <div>
+            <label
+              htmlFor="bulk-address"
+              className="block text-[15px] font-medium text-[#2D1B10] mb-1.5"
+            >
+              {formText.addressLabel}
+            </label>
+            <input
+              id="bulk-address"
+              name="address"
+              type="text"
+              autoComplete="address-line1"
+              required
+              value={address}
+              onChange={(e) => {
+                setAddress(e.target.value);
+                setErrors((current) => ({ ...current, address: undefined }));
+                setReadyWhatsappUrl(null);
+              }}
+              placeholder={formText.addressPlaceholder}
+              aria-invalid={Boolean(errors.address)}
+              aria-describedby={errors.address ? 'bulk-address-error' : undefined}
+              className={inputBase}
+            />
+            {errors.address && (
+              <p id="bulk-address-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
+                {errors.address}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label
+              htmlFor="bulk-pincode"
+              className="block text-[15px] font-medium text-[#2D1B10] mb-1.5"
+            >
+              {formText.pincodeLabel}
+            </label>
+            <input
+              id="bulk-pincode"
+              name="pincode"
+              type="text"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              required
+              maxLength={6}
+              value={pincode}
+              onChange={(e) => handlePincodeChange(e.target.value)}
+              placeholder={formText.pincodePlaceholder}
+              aria-invalid={Boolean(errors.pincode)}
+              aria-describedby={errors.pincode ? 'bulk-pincode-error' : undefined}
+              className={inputBase}
+            />
+            {errors.pincode && (
+              <p id="bulk-pincode-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
+                {errors.pincode}
+              </p>
+            )}
+            {postalLookupStatus !== 'idle' && (
+              <p
+                role={postalLookupStatus === 'error' || postalLookupStatus === 'not-found' ? 'alert' : 'status'}
+                className={`mt-1.5 text-[13px] font-medium ${
+                  postalLookupStatus === 'error' || postalLookupStatus === 'not-found'
+                    ? 'text-[#7A2E1D]'
+                    : 'text-[#4F6B3A]'
+                }`}
+              >
+                {postalLookupStatus === 'loading'
+                  ? formText.postalLookupLoading
+                  : postalLookupStatus === 'success'
+                    ? formText.postalLookupSuccess
+                    : postalLookupStatus === 'not-found'
+                      ? formText.postalLookupNotFound
+                      : formText.postalLookupError}
+              </p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="col-span-2">
+              <label htmlFor="bulk-city" className="block text-[15px] font-medium text-[#2D1B10] mb-1.5">
+                {formText.cityLabel}
+              </label>
+              <input
+                id="bulk-city"
+                type="text"
+                autoComplete="address-level2"
+                required
+                value={city}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  setErrors((current) => ({ ...current, city: undefined }));
+                  setReadyWhatsappUrl(null);
+                }}
+                aria-invalid={Boolean(errors.city)}
+                aria-describedby={errors.city ? 'bulk-city-error' : undefined}
+                className={inputBase}
+              />
+              {errors.city && (
+                <p id="bulk-city-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
+                  {errors.city}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="bulk-district" className="block text-[15px] font-medium text-[#2D1B10] mb-1.5">
+                {formText.districtLabel}
+              </label>
+              <input
+                id="bulk-district"
+                type="text"
+                autoComplete="address-level3"
+                required
+                value={district}
+                onChange={(e) => {
+                  setDistrict(e.target.value);
+                  setErrors((current) => ({ ...current, district: undefined }));
+                  setReadyWhatsappUrl(null);
+                }}
+                aria-invalid={Boolean(errors.district)}
+                aria-describedby={errors.district ? 'bulk-district-error' : undefined}
+                className={inputBase}
+              />
+              {errors.district && (
+                <p id="bulk-district-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
+                  {errors.district}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="bulk-state" className="block text-[15px] font-medium text-[#2D1B10] mb-1.5">
+                {formText.stateLabel}
+              </label>
+              <input
+                id="bulk-state"
+                type="text"
+                autoComplete="address-level1"
+                required
+                value={state}
+                onChange={(e) => {
+                  setState(e.target.value);
+                  setErrors((current) => ({ ...current, state: undefined }));
+                  setReadyWhatsappUrl(null);
+                }}
+                aria-invalid={Boolean(errors.state)}
+                aria-describedby={errors.state ? 'bulk-state-error' : undefined}
+                className={inputBase}
+              />
+              {errors.state && (
+                <p id="bulk-state-error" role="alert" className="mt-1.5 text-[14px] text-[#7A2E1D] font-medium">
+                  {errors.state}
+                </p>
+              )}
+            </div>
+          </div>
         </div>
 
         <div>

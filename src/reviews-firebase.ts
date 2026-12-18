@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
 import {
   collection,
   doc,
@@ -28,27 +27,15 @@ export interface FirestoreErrorInfo {
   error: string;
   operationType: OperationType;
   path: string | null;
-  authInfo: {
-    userId?: string | null;
-    email?: string | null;
-    emailVerified?: boolean | null;
-    isAnonymous?: boolean | null;
-    tenantId?: string | null;
-    providerInfo?: {
-      providerId?: string | null;
-      email?: string | null;
-    }[];
-  };
 }
 
 export interface PublicReviewRecord {
   id: string;
   name: string;
   city: string;
-  product: string;
+  products: string[];
   rating: number;
   comment: string;
-  photoData: string;
   dateLabel: string;
   createdAtMs: number;
 }
@@ -56,15 +43,20 @@ export interface PublicReviewRecord {
 export interface NewReviewInput {
   name: string;
   city: string;
-  product: string;
+  products: string[];
   rating: number;
   comment: string;
-  photoData: string;
 }
+
+const VALID_PRODUCT_IDS = [
+  'gavthi-pedha',
+  'fresh-paneer',
+  'danedar-khawa',
+  'pure-cow-ghee',
+];
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const auth = getAuth(app);
 
 function handleFirestoreError(
   error: unknown,
@@ -73,18 +65,6 @@ function handleFirestoreError(
 ): never {
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid ?? null,
-      email: auth.currentUser?.email ?? null,
-      emailVerified: auth.currentUser?.emailVerified ?? null,
-      isAnonymous: auth.currentUser?.isAnonymous ?? null,
-      tenantId: auth.currentUser?.tenantId ?? null,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
-    },
     operationType,
     path,
   };
@@ -133,26 +113,16 @@ function formatReviewDate(createdAt: unknown): { dateLabel: string; ms: number }
 function sanitizeReviewPayload(input: NewReviewInput) {
   const name = input.name.trim().slice(0, 60);
   const city = input.city.trim().slice(0, 60);
-  const product = input.product.trim().slice(0, 80);
+  const products = [...new Set(input.products.map((product) => product.trim()))];
   const comment = input.comment.trim().slice(0, 500);
-  const rating = Math.min(5, Math.max(1, Math.round(Number(input.rating) || 5)));
-  const photoData =
-    typeof input.photoData === 'string' &&
-    input.photoData.length <= 120000 &&
-    (input.photoData === '' ||
-      /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(
-        input.photoData
-      ))
-      ? input.photoData
-      : '';
+  const rating = Number(input.rating);
 
   return {
     name,
     city,
-    product,
+    products,
     rating,
     comment,
-    photoData,
     isPublic: true,
     createdAt: serverTimestamp(),
   };
@@ -179,10 +149,13 @@ export function subscribePublicReviews(
           id: snap.id,
           name: typeof data.name === 'string' ? data.name : 'ग्राहक',
           city: typeof data.city === 'string' ? data.city : '',
-          product: typeof data.product === 'string' ? data.product : '',
+          products: Array.isArray(data.products)
+            ? data.products.filter((product): product is string => typeof product === 'string')
+            : typeof data.product === 'string'
+              ? [data.product]
+              : [],
           rating: typeof data.rating === 'number' ? data.rating : 5,
           comment: typeof data.comment === 'string' ? data.comment : '',
-          photoData: typeof data.photoData === 'string' ? data.photoData : '',
           dateLabel,
           createdAtMs: ms,
         };
@@ -208,7 +181,13 @@ export async function submitPublicReview(input: NewReviewInput): Promise<string>
   if (
     payload.name.length < 2 ||
     payload.city.length < 2 ||
-    payload.comment.length < 5
+    payload.products.length < 1 ||
+    payload.products.length > VALID_PRODUCT_IDS.length ||
+    payload.products.some((product) => !VALID_PRODUCT_IDS.includes(product)) ||
+    payload.comment.length < 5 ||
+    !Number.isInteger(payload.rating) ||
+    payload.rating < 1 ||
+    payload.rating > 5
   ) {
     throw new Error('कृपया सर्व आवश्यक माहिती अचूक भरा.');
   }

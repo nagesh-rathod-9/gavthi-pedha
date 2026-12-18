@@ -113,21 +113,26 @@ export interface TranslationSchema {
     mobilePlaceholder: string;
     addressLabel: string;
     addressPlaceholder: string;
-    getLocationButton: string;
-    retryLocationButton: string;
-    locatingMessage: string;
-    locationCapturedMessage: string;
+    pincodeLabel: string;
+    pincodePlaceholder: string;
+    cityLabel: string;
+    districtLabel: string;
+    stateLabel: string;
+    postalLookupLoading: string;
+    postalLookupSuccess: string;
+    postalLookupNotFound: string;
+    postalLookupError: string;
     submitButton: string;
     validation: {
       nameRequired: string;
       mobileInvalid: string;
       addressRequired: string;
+      pincodeInvalid: string;
+      pincodeLookupPending: string;
+      cityRequired: string;
+      districtRequired: string;
+      stateRequired: string;
       productsRequired: string;
-      locationRequired: string;
-      locationPermissionDenied: string;
-      locationPositionUnavailable: string;
-      locationTimeout: string;
-      locationUnsupported: string;
     };
     readyTitle: string;
     readyHint: string;
@@ -140,8 +145,6 @@ export interface TranslationSchema {
       customerName: string;
       mobile: string;
       address: string;
-      latitude: number;
-      longitude: number;
     }) => string;
   };
   whyUs: {
@@ -176,6 +179,15 @@ export interface TranslationSchema {
       deliveryPlaceholder: string;
       addressLabel: string;
       addressPlaceholder: string;
+      pincodeLabel: string;
+      pincodePlaceholder: string;
+      cityLabel: string;
+      districtLabel: string;
+      stateLabel: string;
+      postalLookupLoading: string;
+      postalLookupSuccess: string;
+      postalLookupNotFound: string;
+      postalLookupError: string;
       getLocationButton: string;
       retryLocationButton: string;
       locatingMessage: string;
@@ -188,6 +200,11 @@ export interface TranslationSchema {
         mobileInvalid: string;
         productsRequired: string;
         addressRequired: string;
+        pincodeInvalid: string;
+        pincodeLookupPending: string;
+        cityRequired: string;
+        districtRequired: string;
+        stateRequired: string;
         deliveryRequired: string;
         locationRequired: string;
         locationPermissionDenied: string;
@@ -214,6 +231,33 @@ export interface TranslationSchema {
   reviews: {
     heading: string;
     subtitle: string;
+    customerReviews: {
+      heading: string;
+      writeHeading: string;
+      closeLabel: string;
+      nameLabel: string;
+      cityLabel: string;
+      productLabel: string;
+      productHint: string;
+      ratingLabel: string;
+      ratingOptionLabel: (rating: number) => string;
+      commentLabel: string;
+      commentPlaceholder: string;
+      submitButton: string;
+      submittingLabel: string;
+      successMessage: string;
+      emptyMessage: string;
+      loadingMessage: string;
+      loadErrorMessage: string;
+      submitErrorMessage: string;
+      validation: {
+        nameRequired: string;
+        cityRequired: string;
+        productRequired: string;
+        ratingRequired: string;
+        commentRequired: string;
+      };
+    };
     labels: {
       playLabel: string;
       pauseLabel: string;
@@ -265,7 +309,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ownerName: 'साईनाथ चोथे',
       ownerLabel: 'संचालक',
       locationShort: 'नेवरगाव, ता. गंगापूर · महाराष्ट्रभर डिलिव्हरी',
-      logoAlt: 'गावठी पेढा — नेवरगाव, छत्रपती संभाजीनगर',
+      logoAlt: 'गावठी पेढेवाला — नेवरगावकर',
       whatsappNumber: '919371459225',
       phoneDisplay: '+91 93714 59225',
       phoneHref: 'tel:+919371459225',
@@ -278,7 +322,7 @@ export const translations: Record<Language, TranslationSchema> = {
       areaServed: ['नेवरगाव', 'गंगापूर', 'छत्रपती संभाजीनगर', 'महाराष्ट्र', 'पुणे', 'मुंबई', 'नाशिक'],
       addressLocality: 'नेवरगाव',
       addressRegion: 'महाराष्ट्र',
-      streetAddress: 'पोस्ट नेवरगाव, तालुका गंगापूर, जिल्हा छत्रपती संभाजीनगर',
+      streetAddress: 'JVWQ+7XV, नेवरगाव',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -286,7 +330,7 @@ export const translations: Record<Language, TranslationSchema> = {
       products: 'उत्पादने',
       whyUs: 'आमचे वैशिष्ट्य',
       bulkOrders: 'मोठ्या ऑर्डर्स',
-      reviews: 'Review',
+      reviews: 'अभिप्राय',
       contact: 'संपर्क',
       orderWhatsapp: 'आता ऑर्डर करा',
       openMenu: 'मेन्यू उघडा',
@@ -295,7 +339,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       headline: 'अस्सल चव — गोदावरी उद्योग समूह',
-      subheading: 'नेवरगाव, ता. गंगापूर येथे तयार केलेला अस्सल गावठी पेढा व शुद्ध दुग्धपदार्थ — महाराष्ट्रभर डिलिव्हरी.',
+      subheading: 'नेवरगाव, ता. गंगापूर, जि. छत्रपती संभाजीनगर येथे तयार केलेला अस्सल गावठी पेढा व शुद्ध दुग्धपदार्थ — महाराष्ट्रभर डिलिव्हरी.',
       primaryCta: 'आता ऑर्डर करा',
       secondaryCta: 'उत्पादने पहा',
       whatsappPrefill:
@@ -469,28 +513,33 @@ export const translations: Record<Language, TranslationSchema> = {
         { value: 'नियमित ताजे पॅकिंग', label: 'नियमित पॅकिंग' },
         { value: 'खास भेट बॉक्स पॅकिंग', label: 'भेट बॉक्स पॅकिंग' },
       ],
-      estimatedTotalLabel: 'अंदाजे एकूण रक्कम',
+      estimatedTotalLabel: 'अंदाजे रक्कम',
       nameLabel: 'तुमचे पूर्ण नाव',
       namePlaceholder: 'उदा. अमोल पाटील',
       mobileLabel: 'मोबाईल नंबर',
       mobilePlaceholder: '१० अंकी मोबाईल नंबर',
-      addressLabel: 'शहर / गाव व पत्ता',
-      addressPlaceholder: 'उदा. पुणे / नाशिक / छ. संभाजीनगर',
-      getLocationButton: '📍 सध्याचे लोकेशन पाठवा',
-      retryLocationButton: 'पुन्हा प्रयत्न करा',
-      locatingMessage: 'लोकेशन मिळवत आहोत…',
-      locationCapturedMessage: 'सध्याचे लोकेशन ऑर्डरसह पाठवले जाईल ✓',
+      addressLabel: 'पत्ता (घर / इमारत / रस्ता)',
+      addressPlaceholder: 'घर क्रमांक, इमारत, रस्ता किंवा परिसर',
+      pincodeLabel: 'पिनकोड',
+      pincodePlaceholder: '६ अंकी पिनकोड',
+      cityLabel: 'शहर / गाव',
+      districtLabel: 'जिल्हा',
+      stateLabel: 'राज्य',
+      postalLookupLoading: 'पिनकोड तपासत आहोत…',
+      postalLookupSuccess: 'पिनकोडनुसार माहिती भरली. तपासून आवश्यक असल्यास बदला.',
+      postalLookupNotFound: 'या पिनकोडसाठी माहिती मिळाली नाही. शहर, जिल्हा आणि राज्य स्वतः भरा.',
+      postalLookupError: 'पिनकोड माहिती मिळवता आली नाही. कृपया शहर, जिल्हा आणि राज्य स्वतः भरा.',
       submitButton: 'WhatsApp वर ऑर्डर पाठवा',
       validation: {
         nameRequired: 'कृपया किमान २ अक्षरांचे नाव लिहा.',
         mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
-        addressRequired: 'कृपया तुमचे शहर, गाव किंवा पत्ता लिहा.',
+        addressRequired: 'कृपया तुमचा घर, इमारत किंवा रस्त्याचा पत्ता लिहा.',
+        pincodeInvalid: 'कृपया अचूक ६ अंकी पिनकोड लिहा.',
+        pincodeLookupPending: 'पिनकोड तपासणी पूर्ण होईपर्यंत थांबा.',
+        cityRequired: 'कृपया शहर किंवा गाव लिहा.',
+        districtRequired: 'कृपया जिल्हा लिहा.',
+        stateRequired: 'कृपया राज्य लिहा.',
         productsRequired: 'कृपया किमान एक पदार्थ निवडा.',
-        locationRequired: 'ऑर्डर पाठवण्यापूर्वी सध्याचे लोकेशन मिळवा.',
-        locationPermissionDenied: 'लोकेशन परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या आणि पुन्हा प्रयत्न करा.',
-        locationPositionUnavailable: 'सध्याचे लोकेशन उपलब्ध नाही. लोकेशन सेवा सुरू करून पुन्हा प्रयत्न करा.',
-        locationTimeout: 'लोकेशन मिळवण्यास वेळ लागला. कृपया पुन्हा प्रयत्न करा.',
-        locationUnsupported: 'या ब्राउझरमध्ये लोकेशन सुविधा उपलब्ध नाही.',
       },
       readyTitle: 'ऑर्डर संदेश तयार आहे',
       readyHint: 'WhatsApp न उघडल्यास खालील बटनावर टॅप करा.',
@@ -503,10 +552,8 @@ export const translations: Record<Language, TranslationSchema> = {
         customerName,
         mobile,
         address,
-        latitude,
-        longitude,
       }) =>
-        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('mr-IN')} ग्रॅम (₹${itemTotal.toLocaleString('mr-IN')})`).join('\n')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*एकूण देय रक्कम*\n₹${estimatedTotal.toLocaleString('mr-IN')}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n        • Address: ${address}\n\n*लोकेशन*\nअक्षांश: ${latitude.toFixed(6)}, रेखांश: ${longitude.toFixed(6)}\n                \nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
+        `नमस्कार,\nमला खालीलप्रमाणे ऑर्डर द्यायची आहे:\n\n*ऑर्डर तपशील*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('mr-IN')} ग्रॅम (₹${itemTotal.toLocaleString('mr-IN')})`).join('\n')}${sweetness ? `\n• चव: ${sweetness}` : ''}\n• पॅकिंग: ${packing}\n\n*एकूण देय रक्कम*\n₹${estimatedTotal.toLocaleString('mr-IN')}\n\n*ग्राहक तपशील*\n• नाव: ${customerName}\n• मोबाईल: ${mobile}\n• Address: ${address}`,
     },
     whyUs: {
       heading: 'गावठी पेढा का निवडावा',
@@ -598,8 +645,17 @@ export const translations: Record<Language, TranslationSchema> = {
         ],
         deliveryLabel: 'पोहोचवण्याचे शहर व तारीख',
         deliveryPlaceholder: 'उदा. पुणे / नाशिक / मुंबई — १५ डिसेंबर',
-        addressLabel: 'संपूर्ण डिलिव्हरी पत्ता',
-        addressPlaceholder: 'घर / इमारत, परिसर, गाव किंवा शहर',
+        addressLabel: 'पत्ता (घर / इमारत / रस्ता)',
+        addressPlaceholder: 'घर क्रमांक, इमारत, रस्ता किंवा परिसर',
+        pincodeLabel: 'पिनकोड',
+        pincodePlaceholder: '६ अंकी पिनकोड',
+        cityLabel: 'शहर / गाव',
+        districtLabel: 'जिल्हा',
+        stateLabel: 'राज्य',
+        postalLookupLoading: 'पिनकोड तपासत आहोत…',
+        postalLookupSuccess: 'पिनकोडनुसार माहिती भरली. तपासून आवश्यक असल्यास बदला.',
+        postalLookupNotFound: 'या पिनकोडसाठी माहिती मिळाली नाही. शहर, जिल्हा आणि राज्य स्वतः भरा.',
+        postalLookupError: 'पिनकोड माहिती मिळवता आली नाही. कृपया शहर, जिल्हा आणि राज्य स्वतः भरा.',
         getLocationButton: '📍 सध्याचे लोकेशन पाठवा',
         retryLocationButton: 'पुन्हा प्रयत्न करा',
         locatingMessage: 'लोकेशन मिळवत आहोत…',
@@ -611,7 +667,12 @@ export const translations: Record<Language, TranslationSchema> = {
           nameRequired: 'कृपया किमान २ अक्षरांचे पूर्ण नाव लिहा.',
           mobileInvalid: 'कृपया अचूक १० अंकी भारतीय मोबाईल नंबर लिहा.',
           productsRequired: 'कृपया किमान एक पदार्थ निवडा.',
-          addressRequired: 'कृपया संपूर्ण डिलिव्हरी पत्ता लिहा.',
+          addressRequired: 'कृपया तुमचा घर, इमारत किंवा रस्त्याचा पत्ता लिहा.',
+          pincodeInvalid: 'कृपया अचूक ६ अंकी पिनकोड लिहा.',
+          pincodeLookupPending: 'पिनकोड तपासणी पूर्ण होईपर्यंत थांबा.',
+          cityRequired: 'कृपया शहर किंवा गाव लिहा.',
+          districtRequired: 'कृपया जिल्हा लिहा.',
+          stateRequired: 'कृपया राज्य लिहा.',
           deliveryRequired: 'कृपया डिलिव्हरीचे शहर आणि तारीख लिहा.',
           locationRequired: 'ऑर्डर पाठवण्यापूर्वी सध्याचे लोकेशन मिळवा.',
           locationPermissionDenied: 'लोकेशन परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या आणि पुन्हा प्रयत्न करा.',
@@ -631,6 +692,33 @@ export const translations: Record<Language, TranslationSchema> = {
     reviews: {
       heading: 'ग्राहकांचे अभिप्राय',
       subtitle: 'आमच्या ग्राहकांचे अनुभव आणि प्रेम.',
+      customerReviews: {
+        heading: 'ग्राहकांचे लिखित अभिप्राय',
+        writeHeading: 'तुमचा अभिप्राय लिहा',
+        closeLabel: 'अभिप्राय फॉर्म बंद करा',
+        nameLabel: 'तुमचे नाव',
+        cityLabel: 'शहर / गाव',
+        productLabel: 'उत्पादने',
+        productHint: 'लागू असलेली सर्व उत्पादने निवडा.',
+        ratingLabel: 'तुमचे रेटिंग',
+        ratingOptionLabel: (rating) => `५ पैकी ${rating} Star`,
+        commentLabel: 'तुमचा अभिप्राय',
+        commentPlaceholder: 'तुमचा अनुभव येथे लिहा',
+        submitButton: 'अभिप्राय पाठवा',
+        submittingLabel: 'पाठवत आहे...',
+        successMessage: 'धन्यवाद! तुमचा अभिप्राय यशस्वीरीत्या पाठवला.',
+        emptyMessage: 'अजून लिखित अभिप्राय आलेले नाहीत.',
+        loadingMessage: 'अभिप्राय लोड होत आहेत...',
+        loadErrorMessage: 'अभिप्राय लोड करता आले नाहीत. कृपया नंतर पुन्हा प्रयत्न करा.',
+        submitErrorMessage: 'अभिप्राय पाठवता आला नाही. कृपया पुन्हा प्रयत्न करा.',
+        validation: {
+          nameRequired: 'कृपया किमान २ अक्षरांचे नाव लिहा.',
+          cityRequired: 'कृपया किमान २ अक्षरांचे शहर किंवा गाव लिहा.',
+          productRequired: 'कृपया उत्पादन निवडा.',
+          ratingRequired: 'कृपया १ ते ५ star निवडा.',
+          commentRequired: 'कृपया किमान ५ अक्षरांचा अभिप्राय लिहा.',
+        },
+      },
       labels: {
         playLabel: 'व्हिडिओ सुरू करा',
         pauseLabel: 'व्हिडिओ थांबवा',
@@ -678,8 +766,8 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle: 'ताज्या ऑर्डर किंवा नेवरगाव केंद्राशी WhatsApp वर संपर्क करा.',
       ownerLabel: 'संचालक',
       addressLabel: 'मुख्य केंद्र पत्ता',
-      addressValue: 'पोस्ट नेवरगाव, तालुका गंगापूर, जिल्हा छत्रपती संभाजीनगर, महाराष्ट्र ४३१११०',
-      mapTitle: 'नेवरगाव, गंगापूर येथील गावठी पेढा नकाशा',
+      addressValue: 'JVWQ+7XV, नेवरगाव, महाराष्ट्र ४३१११०',
+      mapTitle: 'JVWQ+7XV, नेवरगाव येथील गावठी पेढा नकाशा',
       navigateLabel: 'Google Maps मध्ये दिशा पहा',
       hoursLabel: 'वेळ',
       hoursValue: 'सकाळी ७:०० ते रात्री ९:३०',
@@ -709,7 +797,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ownerName: 'Sainath Chothe',
       ownerLabel: 'Owner',
       locationShort: 'Nevargaon, Gangapur · Delivery across Maharashtra',
-      logoAlt: 'Gavthi Pedha — Nevargaon, Chhatrapati Sambhajinagar',
+      logoAlt: 'Gavthi Pedhewala — Nevargaon',
       whatsappNumber: '919371459225',
       phoneDisplay: '+91 93714 59225',
       phoneHref: 'tel:+919371459225',
@@ -722,7 +810,7 @@ export const translations: Record<Language, TranslationSchema> = {
       areaServed: ['Nevargaon', 'Gangapur', 'Chhatrapati Sambhajinagar', 'Maharashtra', 'Pune', 'Mumbai', 'Nashik'],
       addressLocality: 'Nevargaon',
       addressRegion: 'Maharashtra',
-      streetAddress: 'Post Nevargaon, Taluka Gangapur, District Chhatrapati Sambhajinagar',
+      streetAddress: 'JVWQ+7XV, Nevargaon',
       postalCode: '431110',
       openingHours: 'Mo-Su 07:00-21:30',
     },
@@ -739,7 +827,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       headline: 'Authentic Taste — Godavari Udyog Samuh',
-      subheading: 'Authentic Gavthi Pedha and pure dairy products made in Nevargaon, Gangapur — delivered across Maharashtra.',
+      subheading: 'Authentic Gavthi Pedha and pure dairy products made in Nevargaon, Gangapur, Chhatrapati Sambhajinagar district — delivered across Maharashtra.',
       primaryCta: 'Order Now',
       secondaryCta: 'View Products',
       whatsappPrefill:
@@ -918,23 +1006,28 @@ export const translations: Record<Language, TranslationSchema> = {
       namePlaceholder: 'e.g. Amol Patil',
       mobileLabel: 'Mobile Number',
       mobilePlaceholder: '10-digit mobile number',
-      addressLabel: 'City / Delivery Address',
-      addressPlaceholder: 'e.g. Pune / Nashik / Chh. Sambhajinagar',
-      getLocationButton: '📍 Send Current Location',
-      retryLocationButton: 'Retry',
-      locatingMessage: 'Getting location…',
-      locationCapturedMessage: 'Current location will be sent with your order ✓',
+      addressLabel: 'Address Line (House / Building / Street)',
+      addressPlaceholder: 'House number, building, street or area',
+      pincodeLabel: 'PIN Code',
+      pincodePlaceholder: '6-digit PIN code',
+      cityLabel: 'City / Town / Village',
+      districtLabel: 'District',
+      stateLabel: 'State',
+      postalLookupLoading: 'Looking up PIN code…',
+      postalLookupSuccess: 'Address details filled from the PIN code. Review and edit if needed.',
+      postalLookupNotFound: 'No details found for this PIN code. Enter city, district and state manually.',
+      postalLookupError: 'Could not look up this PIN code. Enter city, district and state manually.',
       submitButton: 'Order on WhatsApp',
       validation: {
         nameRequired: 'Please enter your name (at least 2 characters).',
         mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
-        addressRequired: 'Please enter your city or delivery address.',
+        addressRequired: 'Please enter your house, building or street address.',
+        pincodeInvalid: 'Please enter a valid 6-digit PIN code.',
+        pincodeLookupPending: 'Wait for the PIN code lookup to finish.',
+        cityRequired: 'Please enter a city, town or village.',
+        districtRequired: 'Please enter a district.',
+        stateRequired: 'Please enter a state.',
         productsRequired: 'Please select at least one product.',
-        locationRequired: 'Get your current location before sending the order.',
-        locationPermissionDenied: 'Location permission was denied. Allow location access in your browser settings and try again.',
-        locationPositionUnavailable: 'Your position is unavailable. Turn on location services and try again.',
-        locationTimeout: 'Getting your location took too long. Please try again.',
-        locationUnsupported: 'Location is not supported by this browser.',
       },
       readyTitle: 'Order summary is ready',
       readyHint: 'Tap below if WhatsApp did not open automatically.',
@@ -947,10 +1040,8 @@ export const translations: Record<Language, TranslationSchema> = {
         customerName,
         mobile,
         address,
-        latitude,
-        longitude,
       }) =>
-        `Hello,\nI would like to place the following order:\n\n*Order details*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('en-IN')}g (₹${itemTotal.toLocaleString('en-IN')})`).join('\n')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Total to Pay*\n₹${estimatedTotal.toLocaleString('en-IN')}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}\n\n*Location*\nLat: ${latitude.toFixed(6)}, Long: ${longitude.toFixed(6)}\nhttps://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
+        `Hello,\nI would like to place the following order:\n\n*Order details*\n${products.map(({ productName, weightGrams, estimatedTotal: itemTotal }, index) => `${index + 1}. ${productName} - ${weightGrams.toLocaleString('en-IN')}g (₹${itemTotal.toLocaleString('en-IN')}`).join('\n')}${sweetness ? `\n• Preference: ${sweetness}` : ''}\n• Packing: ${packing}\n\n*Total to Pay*\n₹${estimatedTotal.toLocaleString('en-IN')}\n\n*Customer details*\n• Name: ${customerName}\n• Mobile: ${mobile}\n• Address: ${address}`,
     },
     whyUs: {
       heading: 'Why Gavthi Pedha',
@@ -1042,8 +1133,17 @@ export const translations: Record<Language, TranslationSchema> = {
         ],
         deliveryLabel: 'City & Delivery Date',
         deliveryPlaceholder: 'e.g. Pune / Nashik / Mumbai — 15 December',
-        addressLabel: 'Full Delivery Address',
-        addressPlaceholder: 'House / building, area, village or city',
+        addressLabel: 'Address Line (House / Building / Street)',
+        addressPlaceholder: 'House number, building, street or area',
+        pincodeLabel: 'PIN Code',
+        pincodePlaceholder: '6-digit PIN code',
+        cityLabel: 'City / Town / Village',
+        districtLabel: 'District',
+        stateLabel: 'State',
+        postalLookupLoading: 'Looking up PIN code…',
+        postalLookupSuccess: 'Address details filled from the PIN code. Review and edit if needed.',
+        postalLookupNotFound: 'No details found for this PIN code. Enter city, district and state manually.',
+        postalLookupError: 'Could not look up this PIN code. Enter city, district and state manually.',
         getLocationButton: '📍 Send Current Location',
         retryLocationButton: 'Retry',
         locatingMessage: 'Getting your location…',
@@ -1055,7 +1155,12 @@ export const translations: Record<Language, TranslationSchema> = {
           nameRequired: 'Please enter your full name (at least 2 characters).',
           mobileInvalid: 'Please enter a valid 10-digit Indian mobile number.',
           productsRequired: 'Please select at least one product.',
-          addressRequired: 'Please enter the full delivery address.',
+          addressRequired: 'Please enter your house, building or street address.',
+          pincodeInvalid: 'Please enter a valid 6-digit PIN code.',
+          pincodeLookupPending: 'Wait for the PIN code lookup to finish.',
+          cityRequired: 'Please enter a city, town or village.',
+          districtRequired: 'Please enter a district.',
+          stateRequired: 'Please enter a state.',
           deliveryRequired: 'Please enter the delivery city and date.',
           locationRequired: 'Get your current location before sending the order.',
           locationPermissionDenied: 'Location permission was denied. Allow location access in your browser settings and try again.',
@@ -1075,6 +1180,33 @@ export const translations: Record<Language, TranslationSchema> = {
     reviews: {
       heading: 'Customer Reviews',
       subtitle: 'Experiences and appreciation from our customers.',
+      customerReviews: {
+        heading: 'Written Customer Reviews',
+        writeHeading: 'Write a review',
+        closeLabel: 'Close review form',
+        nameLabel: 'Your name',
+        cityLabel: 'City / town',
+        productLabel: 'Products',
+        productHint: 'Select all products that apply.',
+        ratingLabel: 'Your rating',
+        ratingOptionLabel: (rating) => `${rating} out of 5 stars`,
+        commentLabel: 'Your review',
+        commentPlaceholder: 'Share your experience',
+        submitButton: 'Submit review',
+        submittingLabel: 'Submitting...',
+        successMessage: 'Thank you! Your review was submitted.',
+        emptyMessage: 'No written reviews yet.',
+        loadingMessage: 'Loading reviews...',
+        loadErrorMessage: 'Could not load reviews. Please try again later.',
+        submitErrorMessage: 'Could not submit your review. Please try again.',
+        validation: {
+          nameRequired: 'Enter a name with at least 2 characters.',
+          cityRequired: 'Enter a city or town with at least 2 characters.',
+          productRequired: 'Select a product.',
+          ratingRequired: 'Choose a rating from 1 to 5 stars.',
+          commentRequired: 'Write a review with at least 5 characters.',
+        },
+      },
       labels: {
         playLabel: 'Play video',
         pauseLabel: 'Pause video',
@@ -1122,8 +1254,8 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle: 'Connect on WhatsApp for daily orders across Maharashtra.',
       ownerLabel: 'Owner',
       addressLabel: 'Dairy Kitchen Address',
-      addressValue: 'Post Nevargaon, Taluka Gangapur, District Chhatrapati Sambhajinagar, Maharashtra 431110',
-      mapTitle: 'Gavthi Pedha map in Nevargaon, Gangapur',
+      addressValue: 'JVWQ+7XV, Nevargaon, Maharashtra 431110',
+      mapTitle: 'Gavthi Pedha map at JVWQ+7XV, Nevargaon',
       navigateLabel: 'Get directions in Google Maps',
       hoursLabel: 'Hours',
       hoursValue: '7:00 AM to 9:30 PM Daily',
