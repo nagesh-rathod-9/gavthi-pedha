@@ -15,15 +15,14 @@ service cloud.firestore {
     }
 
     function isValidReview(data) {
-      return data.keys().hasAll(['name', 'city', 'product', 'rating', 'comment', 'photoData', 'isPublic', 'createdAt'])
-        && data.keys().hasOnly(['name', 'city', 'product', 'rating', 'comment', 'photoData', 'isPublic', 'createdAt'])
+      return data.keys().hasAll(['name', 'city', 'products', 'rating', 'comment', 'isPublic', 'createdAt'])
+        && data.keys().hasOnly(['name', 'city', 'products', 'rating', 'comment', 'isPublic', 'createdAt'])
         && data.name is string && data.name.size() >= 2 && data.name.size() <= 60
         && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
-        && data.product is string && data.product.size() >= 2 && data.product.size() <= 80
+        && data.products is list && data.products.size() >= 1 && data.products.size() <= 4
+        && data.products.hasOnly(['gavthi-pedha', 'fresh-paneer', 'danedar-khawa', 'pure-cow-ghee'])
         && data.rating is int && data.rating >= 1 && data.rating <= 5
         && data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 500
-        && data.photoData is string && data.photoData.size() <= 120000
-        && (data.photoData == '' || data.photoData.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'))
         && data.isPublic is bool && data.isPublic == true
         && data.createdAt is timestamp && data.createdAt == request.time;
     }

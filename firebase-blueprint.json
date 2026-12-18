@@ -2,7 +2,7 @@
   "entities": {
     "Review": {
       "title": "Customer Review",
-      "description": "Public customer review and optional compressed photo for Gavthi Pedha products.",
+      "description": "Public text customer review for Gavthi Pedha products.",
       "type": "object",
       "properties": {
         "name": {
@@ -17,11 +17,15 @@
           "minLength": 2,
           "maxLength": 60
         },
-        "product": {
-          "type": "string",
-          "description": "Purchased Gavthi Pedha product name",
-          "minLength": 2,
-          "maxLength": 80
+        "products": {
+          "type": "array",
+          "description": "Selected Gavthi Pedha product IDs",
+          "items": {
+            "type": "string",
+            "enum": ["gavthi-pedha", "fresh-paneer", "danedar-khawa", "pure-cow-ghee"]
+          },
+          "minItems": 1,
+          "maxItems": 4
         },
         "rating": {
           "type": "integer",
@@ -33,11 +37,6 @@
           "minLength": 5,
           "maxLength": 500
         },
-        "photoData": {
-          "type": "string",
-          "description": "Optional compressed JPEG data URL thumbnail of the product",
-          "maxLength": 120000
-        },
         "isPublic": {
           "type": "boolean",
           "description": "Whether the review is visible publicly"
@@ -48,13 +47,13 @@
           "description": "Server timestamp when review was submitted"
         }
       },
-      "required": ["name", "city", "product", "rating", "comment", "photoData", "isPublic", "createdAt"]
+      "required": ["name", "city", "products", "rating", "comment", "isPublic", "createdAt"]
     }
   },
   "firestore": {
     "/reviews/{reviewId}": {
       "schema": { "$ref": "#/entities/Review" },
-      "description": "Publicly readable customer reviews and optional compressed thumbnails for Gavthi Pedha."
+      "description": "Publicly readable text customer reviews for Gavthi Pedha."
     }
   }
 }

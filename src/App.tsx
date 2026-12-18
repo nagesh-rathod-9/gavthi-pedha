@@ -4,8 +4,8 @@ import {
   Clock,
   Instagram,
   MapPin,
+  Menu,
   MessageCircle,
-  MoreVertical,
   Phone,
   User,
   X,
@@ -17,6 +17,7 @@ import {
 } from '../content/translations';
 import { Button } from './components/Button';
 import { Card } from './components/Card';
+import { CustomerReviews } from './components/CustomerReviews';
 import { FeatureCard } from './components/FeatureCard';
 import { HeroSlider } from './components/HeroSlider';
 import { LanguageToggle } from './components/LanguageToggle';
@@ -28,8 +29,13 @@ import { SectionHeader } from './components/SectionHeader';
 
 const LANG_STORAGE_KEY = 'gavthi_pedha_lang';
 const SITE_URL = 'https://gavthipedhewala.in/';
-const MAPS_LOCATION_URL =
-  'https://www.google.com/maps/search/?api=1&query=19.688631862256685%2C74.89622736673844';
+const MAPS_LOCATION_QUERY = 'JVWQ+7XV, Nevargaon, Maharashtra 431110';
+const MAPS_LOCATION_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  MAPS_LOCATION_QUERY
+)}`;
+const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(
+  MAPS_LOCATION_QUERY
+)}&output=embed`;
 
 const NAV_SECTIONS = [
   { id: 'products', key: 'products' },
@@ -108,11 +114,6 @@ export default function App() {
         telephone: t.brand.phoneDisplay,
         image: socialImageUrl,
         hasMap: MAPS_LOCATION_URL,
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 19.688631862256685,
-          longitude: 74.89622736673844,
-        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: t.seo.streetAddress,
@@ -215,17 +216,17 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[#FFF6E5] text-[#2D1B10]">
-      {/* A. Fixed Always-Sticky Terracotta Maroon Header */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#7A2E1D]/98 backdrop-blur-sm text-[#FFF6E5] border-b border-[#E8A317]/35 shadow-sm">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[58px] lg:h-[64px] flex items-center justify-between gap-4">
+      {/* A. Fixed Always-Sticky Cream-to-Maroon Header */}
+      <header className="fixed top-0 inset-x-0 z-50 header-gradient backdrop-blur-sm text-[#2D1B10] border-b-2 border-[#5C2012] shadow-[0_8px_24px_rgba(45,27,16,0.4)]">
+        <div className="max-w-[1200px] mx-auto px-3 sm:px-6 h-[73px] lg:h-[69px] flex items-center justify-between gap-2 sm:gap-4">
           <a
             href="#top"
-            className="inline-flex items-center bg-[#FBF6E6] rounded-[2px] px-2 py-0.5 border border-[#E8A317]/40 shrink-0"
+            className="inline-flex shrink-0 items-center"
           >
             <img
-              src="/images/logo.webp"
+              src="/images/gavthi-pedhewala.png"
               alt={t.brand.logoAlt}
-              className="h-8 lg:h-9 w-auto object-contain"
+              className="h-16 w-auto max-w-[48vw] object-contain sm:max-w-none"
               decoding="async"
             />
           </a>
@@ -243,8 +244,8 @@ export default function App() {
                   href={`#${item.id}`}
                   className={`py-1.5 text-[15px] font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                     isActive
-                      ? 'text-[#E8A317] border-[#E8A317]'
-                      : 'text-[#FFF6E5]/90 border-transparent hover:text-[#E8A317]'
+                      ? 'text-[#7A2E1D] border-[#E8A317]'
+                      : 'text-[#4D321F] border-transparent hover:text-[#A51D2D]'
                   }`}
                 >
                   {label}
@@ -253,7 +254,7 @@ export default function App() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <LanguageToggle lang={lang} onChange={handleLanguageChange} />
 
             <div className="hidden lg:block">
@@ -274,12 +275,12 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[2px] text-[#FFF6E5] hover:bg-black/20 transition-transform duration-200 cursor-pointer"
+              className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[2px] text-[#FFF6E5] hover:bg-white/10 transition-transform duration-200 cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X size={22} strokeWidth={2} aria-hidden="true" />
               ) : (
-                <MoreVertical size={22} strokeWidth={2} aria-hidden="true" />
+                <Menu size={22} strokeWidth={2} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -287,7 +288,7 @@ export default function App() {
       </header>
 
       {/* Fixed Header Spacer */}
-      <div className="h-[58px] lg:h-[64px]" aria-hidden="true" />
+      <div className="h-[63px] lg:h-[69px]" aria-hidden="true" />
 
       {/* Animated Slide-In Side Navigation Drawer */}
       <div
@@ -317,7 +318,7 @@ export default function App() {
                 className="inline-flex items-center bg-[#FBF6E6] rounded-[2px] px-2 py-0.5"
               >
                 <img
-                  src="/images/logo.webp"
+                  src="/images/gavthi-pedhewala.png"
                   alt={t.brand.logoAlt}
                   className="h-7 w-auto object-contain"
                 />
@@ -396,17 +397,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Left: Authoritative Editorial Copy & Dual Action Row */}
               <div className="lg:col-span-6 space-y-4">
-                <div className="inline-flex max-w-full items-start sm:items-center gap-2 rounded-full border border-[#E8A317]/55 bg-[#FBF0D9] px-3 py-2 text-[13px] sm:text-[14px] font-semibold leading-snug text-[#7A2E1D] shadow-sm">
-                  <MapPin
-                    size={16}
-                    strokeWidth={2}
-                    className="mt-0.5 sm:mt-0 shrink-0 text-[#8B5A2B]"
-                    aria-hidden="true"
-                  />
-                  <span>{t.brand.locationShort}</span>
-                </div>
-
-                <h1 className="text-[32px] sm:text-[40px] lg:text-[50px] font-bold leading-[1.14] text-[#7A2E1D]">
+                <h1 className="text-[28px] sm:text-[36px] lg:text-[44px] font-bold leading-[1.14] text-[#7A2E1D]">
                   {t.hero.headline}
                 </h1>
 
@@ -432,18 +423,28 @@ export default function App() {
                   </Button>
                 </div>
 
-                <div className="pt-4 mt-2 border-t border-[#E5D4B3] flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-[#4F6B3A] font-medium">
-                  {t.hero.trustPoints.map((point) => (
-                    <span key={point} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                      <CheckCircle2
-                        size={16}
-                        strokeWidth={2}
-                        className="text-[#4F6B3A] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </span>
-                  ))}
+                <div className="pt-4 mt-2 border-t border-[#E5D4B3] overflow-hidden text-[15px] text-[#4F6B3A] font-medium">
+                  <div className="trust-points-track">
+                    {[false, true, true, true].map((isDuplicate, index) => (
+                      <div
+                        key={index}
+                        className="trust-points-group"
+                        aria-hidden={isDuplicate || undefined}
+                      >
+                        {t.hero.trustPoints.map((point) => (
+                          <span key={point} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <CheckCircle2
+                              size={16}
+                              strokeWidth={2}
+                              className="text-[#4F6B3A] shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{point}</span>
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -655,6 +656,10 @@ export default function App() {
           reels={t.reviews.items}
           labels={t.reviews.labels}
         />
+        <CustomerReviews
+          text={t.reviews.customerReviews}
+          products={t.products.items}
+        />
 
         {/* G. Compact Contact Section (WhatsApp + Phone Only, No Email) + 2D Village Meadow Backdrop */}
         <section
@@ -795,9 +800,9 @@ export default function App() {
               <div className="p-2 bg-[#FFFDF9] rounded-[2px] border border-[#E5D4B3] shadow-[0_4px_14px_rgba(122,46,29,0.06)] flex h-full flex-col gap-2">
                 <iframe
                   title={t.contact.mapTitle}
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1225.2852647970085!2d74.89622736673844!3d19.688631862256685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdc7e1f43abb379%3A0xb4486dfd2e58b41a!2sNevargaon%2C%20Maharashtra!5e1!3m2!1sen!2sin!4v1796700075813!5m2!1sen!2sin"
+                  src={MAPS_EMBED_URL}
                   width="600"
-                  height="450"
+                  height="250"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
@@ -806,7 +811,9 @@ export default function App() {
                 />
                 <Button
                   variant="secondary"
-                  href="https://www.google.com/maps/dir/?api=1&destination=19.688631862256685%2C74.89622736673844"
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                    MAPS_LOCATION_QUERY
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   leftIcon={<MapPin size={17} strokeWidth={1.75} aria-hidden="true" />}
@@ -845,7 +852,7 @@ export default function App() {
                 className="inline-flex items-center bg-[#FBF6E6] rounded-[2px] px-2.5 py-1 border border-[#E8A317]/40"
               >
                 <img
-                  src="/images/logo.webp"
+                  src="/images/gavthi-pedhewala.png"
                   alt={t.brand.logoAlt}
                   className="h-9 w-auto object-contain"
                 />
