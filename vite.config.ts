@@ -5,7 +5,20 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const videosDir = path.resolve(__dirname, 'public/videos');
+  const videoSizeManifest = Object.fromEntries(
+    fs.readdirSync(videosDir)
+      .filter((fileName) => path.extname(fileName).toLowerCase() === '.mp4')
+      .map((fileName) => [
+        `/videos/${fileName}`,
+        fs.statSync(path.join(videosDir, fileName)).size,
+      ]),
+  );
+
   return {
+    define: {
+      __VIDEO_SIZE_MANIFEST__: JSON.stringify(videoSizeManifest),
+    },
     plugins: [
       react(),
       tailwindcss(),

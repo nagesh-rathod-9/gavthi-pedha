@@ -591,13 +591,6 @@ export const translations: Record<Language, TranslationSchema> = {
       craftReelsHeading: 'गावठी पेढा व दुग्धपदार्थ',
       craftReels: [
         {
-          id: 'pedha-authentic-taste',
-          videoSrc: '/videos/gavthi-pedha-authentic-taste.mp4',
-          posterSrc: '/videos/gavathi-pedha-authetic.png',
-          ariaLabel: 'गावठी पेढ्याची अस्सल चव',
-          caption: 'अस्सल गावठी पेढा',
-        },
-        {
           id: 'pedha-brand-reel',
           videoSrc: '/videos/gavthi-pedha-brand-reel.mp4',
           posterSrc: '/videos/gavathi-pedha-brand.png',
@@ -610,13 +603,6 @@ export const translations: Record<Language, TranslationSchema> = {
           posterSrc: '/videos/pedha-order-promo.png',
           ariaLabel: 'गावठी पेढ्याची ऑर्डर देण्याचे आवाहन',
           caption: 'ऑर्डर करा',
-        },
-        {
-          id: 'pedha-business-journey',
-          videoSrc: '/videos/pedha-business-journey.mp4',
-          posterSrc: '/videos/gavathi-pedha-jopurney.png',
-          ariaLabel: 'गावठी पेढ्याच्या प्रवासाला मिळालेल्या ग्राहकांच्या प्रेमाबद्दल',
-          caption: 'गावठी पेढा कसा बनतो?',
         },
       ],
     },
@@ -1079,13 +1065,6 @@ export const translations: Record<Language, TranslationSchema> = {
       craftReelsHeading: 'Gavthi Pedha & Dairy Products',
       craftReels: [
         {
-          id: 'pedha-authentic-taste',
-          videoSrc: '/videos/gavthi-pedha-authentic-taste.mp4',
-          posterSrc: '/videos/gavathi-pedha-authetic.png',
-          ariaLabel: 'The authentic taste of Gavthi Pedha',
-          caption: 'Authentic Gavthi Pedha',
-        },
-        {
           id: 'pedha-brand-reel',
           videoSrc: '/videos/gavthi-pedha-brand-reel.mp4',
           posterSrc: '/videos/gavathi-pedha-brand.png',
@@ -1098,13 +1077,6 @@ export const translations: Record<Language, TranslationSchema> = {
           posterSrc: '/videos/pedha-order-promo.png',
           ariaLabel: 'An invitation to order Gavthi Pedha',
           caption: 'Place an Order',
-        },
-        {
-          id: 'pedha-business-journey',
-          videoSrc: '/videos/pedha-business-journey.mp4',
-          posterSrc: '/videos/gavathi-pedha-jopurney.png',
-          ariaLabel: 'Customer appreciation for the Gavthi Pedha journey',
-          caption: 'How is Gavthi Pedha made?',
         },
       ],
     },
